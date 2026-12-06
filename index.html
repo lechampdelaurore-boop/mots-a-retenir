@@ -1983,18 +1983,35 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     var seen = {};
     return l.words.filter(function (w) { var k = keyOf(w.w); if (seen[k]) return false; seen[k] = 1; return true; });
   }
-  // Ce que dit la voix : le mot, puis le mot avec son petit mot de la fiche (« an… un an »), pour ne pas confondre.
-  function blancheParts(n, w) {
-    var x = null, parts = [w];
+  // Homophones : à l'oral, « chant » et « champ » sonnent pareil. Comme la maîtresse,
+  // la voix dit le mot puis une petite phrase qui donne le sens (« chant… le chant des oiseaux »).
+  var HOMOPHONES = {
+    'chant': 'le chant des oiseaux', 'champ': 'un champ de blé',
+    'mètre': 'un mètre de long', 'compter': 'compter jusqu\'à dix', 'faire': 'faire un gâteau',
+    'peint': 'un mur peint en bleu', 'signe': 'un signe de la main', 'scène': 'la scène du théâtre',
+    'cœur': 'le cœur bat vite', 'paris': 'Paris, la capitale de la France',
+    'fort': 'il est très fort', 'haut': 'un mur très haut',
+    'dans': 'dans la maison', 'sans': 'sans faire de bruit', 'sous': 'sous la table', 'sur': 'sur la table',
+    'vers': 'il marche vers la porte', 'près': 'près de la maison', 'là': 'il est là',
+    'mais': 'je veux bien, mais pas maintenant', 'lors': 'lors de la fête', 'quand': 'quand il pleut',
+    'puis': 'il mange, puis il dort', 'dont': 'le livre dont je parle', 'peu': 'un peu de sucre', 'très': 'c\'est très beau'
+  };
+  // Le petit mot de la fiche (« an… un an »), s'il y en a un.
+  function petitMot(n, w) {
+    var x = null;
     dicteeWords(dictee(n), 'violet').forEach(function (y) { if (keyOf(y.w) === keyOf(w)) x = y; });
     var t = x && x.tip ? x.tip.split(' / ')[0].trim() : '';
-    if (t && t.indexOf('(') < 0 && keyOf(t) !== keyOf(w) && keyOf(t).slice(-keyOf(w).length) === keyOf(w)) parts.push(t);
-    return parts;
+    return t && t.indexOf('(') < 0 && keyOf(t) !== keyOf(w) && keyOf(t).slice(-keyOf(w).length) === keyOf(w) ? t : '';
+  }
+  // Ce que dit la voix : le mot, puis sa petite phrase (homophone) ou son petit mot, pour ne pas confondre.
+  function blancheParts(n, w) {
+    var t = HOMOPHONES[keyOf(w)] || petitMot(n, w);
+    return t ? [w, t] : [w];
   }
   // Juste : le mot seul, ou le mot avec son petit mot (« la construction »).
   function blancheOk(n, w, typed) {
-    var k = keyOf(typed);
-    return blancheParts(n, w).some(function (p) { return keyOf(p) === k; });
+    var k = keyOf(typed), t = petitMot(n, w);
+    return k === keyOf(w) || (!!t && k === keyOf(t));
   }
   function speakParts(parts) {
     if (!canSpeak) return;
@@ -2156,7 +2173,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   }
   $('#cKo').addEventListener('click', function (e) {
     var b = e.target.closest('[data-say]');
-    if (b) speakParts([b.getAttribute('data-say')]);
+    if (b) speakParts(C ? blancheParts(C.n, b.getAttribute('data-say')) : [b.getAttribute('data-say')]);
   });
   $('#cRedo').addEventListener('click', function () { if (C) startBlanche(C.n, C.ko, true); });
   $('#cLearn').addEventListener('click', function () {
