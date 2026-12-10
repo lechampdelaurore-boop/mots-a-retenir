@@ -442,6 +442,9 @@ body.playing .entete { display: none; }
 .kb .touche.allume { background: var(--sun); color: var(--on-sun); position: relative; z-index: 2; animation: touche-allume .3s ease-out; }
 @keyframes touche-allume { 0% { transform: scale(1.18) translateY(-4px); } 100% { transform: none; } }
 .kb svg { width: 26px; height: 26px; }
+/* Majuscule : la touche ⇧ passe en bleu et les lettres s'affichent en capitales */
+.kb.en-maj .l { text-transform: uppercase; }
+.kb.en-maj .maj { background: var(--action); color: var(--on-action); }
 .actions { display: flex; gap: 10px; }
 .actions .btn { flex: 1; }
 @media (max-height: 760px) {
@@ -933,6 +936,8 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   // Texte collé (PDF, site) : caractères invisibles retirés, apostrophes et tirets typographiques rendus tapables.
   function norm(s) { return String(s).normalize('NFC').replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '').replace(/[’‘`´ʼ′＇]/g, "'").replace(/[\u2010-\u2013\u2212]/g, '-').replace(/\s+/g, ' ').trim(); }
   function keyOf(s) { return norm(s).toLowerCase(); }
+  // Réponse juste : même mot, majuscules comprises (France, Paris, le Moyen-Âge…).
+  function same(a, b) { return norm(a) === norm(b); }
   var LETTER = /[a-zà-öø-ÿœæç]/i;
   var VOWELS = 'aeiouyàâäéèêëîïôöùûüÿœæ';
   var INSEP = ['ch', 'ph', 'th', 'gn', 'qu', 'gu', 'bl', 'cl', 'fl', 'gl', 'pl', 'br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr', 'vr'];
@@ -1016,9 +1021,9 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     return Math.max(1.4, Math.min(max || 4, w / (text.length * 0.66) / 16)) + 'rem';
   }
 
-  // Comparaison lettre à lettre (distance d'édition) entre l'essai et le mot.
+  // Comparaison lettre à lettre (distance d'édition) entre l'essai et le mot. Une majuscule oubliée compte comme une lettre fausse.
   function align(typed, target) {
-    var a = typed.toLowerCase(), b = target.toLowerCase(), n = a.length, m = b.length, d = [];
+    var a = typed, b = target, n = a.length, m = b.length, d = [];
     for (var i = 0; i <= n; i++) { d.push([i]); for (var j = 1; j <= m; j++) d[i].push(i === 0 ? j : 0); }
     for (i = 1; i <= n; i++) for (j = 1; j <= m; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     var ops = [];
@@ -1784,6 +1789,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   var ICON = {
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    maj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 9h-4.5v8h-7v-8H4z"/></svg>',
     del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/><path d="M12 9l5 6M17 9l-5 6"/></svg>',
     say: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
     bin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
@@ -2010,8 +2016,8 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   }
   // Juste : le mot seul, ou le mot avec son petit mot (« la construction »).
   function blancheOk(n, w, typed) {
-    var k = keyOf(typed), t = petitMot(n, w);
-    return k === keyOf(w) || (!!t && k === keyOf(t));
+    var t = petitMot(n, w);
+    return same(typed, w) || (!!t && same(typed, t));
   }
   function speakParts(parts) {
     if (!canSpeak) return;
@@ -2071,7 +2077,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     renderBTyped();
     $('#bSay').addEventListener('click', function () { speakParts(blancheParts(B.n, B.words[B.i])); });
     $('#kb').addEventListener('mousedown', function (e) { e.preventDefault(); });
-    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) blancheKey(k.getAttribute('data-k')); });
+    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) clavier(k, blancheKey); });
     $('#bNext').addEventListener('click', blancheNext);
     if ($('#bPrev')) $('#bPrev').addEventListener('click', function () { B.i--; saveB(); blancheWord(); });
     speakParts(blancheParts(B.n, B.words[B.i]));
@@ -2211,7 +2217,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     if ($('#blanche').hidden || !B || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Backspace') { e.preventDefault(); blancheKey('del'); }
     else if (e.key === 'Enter') { e.preventDefault(); blancheNext(); }
-    else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); blancheKey(e.key === '’' ? "'" : e.key.toLowerCase()); }
+    else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); blancheKey(avecMaj(e.key === '’' ? "'" : e.key)); }
   });
 
   /* ---------- Trésor ---------- */
@@ -2386,12 +2392,13 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     setCard('', quizHead() + '<p class="q-ordinal">Quelle est la<br>' + ordinal(n) + ' lettre ?</p>' + casesHTML());
     $('#bottom').innerHTML = keyboardHTML(G.item.e.w.w) + quizButtons();
     $('#kb').addEventListener('mousedown', function (e) { e.preventDefault(); });
-    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) quizCheckLetter(k.getAttribute('data-k')); });
+    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) clavier(k, quizCheckLetter); });
     bindPeek();
     speak('Quelle est la ' + ordinal(n) + ' lettre ?');
   }
   function quizCheckLetter(k) {
     if (G.phase !== 'quiz' || G.q.cur === 'n' || !LETTER.test(k)) return;
+    k = k.toLowerCase(); // ici on cherche la lettre : la majuscule ne compte pas
     var want = G.item.e.w.w[G.q.idx[G.q.cur - 1]].toLowerCase();
     if (k === want) { quizRight('Oui, c\'est « ' + want + ' » !'); return; }
     var bare = function (c) { return c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
@@ -2453,10 +2460,11 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   }
   // 3. Écrire de mémoire (ou en recopiant après deux essais).
   var KB = [
-    'azertyuiop', 'qsdfghjklm', "wxcvbn'-⌫", 'éèêëàâç', 'îïôûùœ␣'
+    'azertyuiop', 'qsdfghjklm', "⇧wxcvbn'-⌫", 'éèêëàâç', 'îïôûùœ␣'
   ];
   // Un mot libre peut avoir un signe absent du clavier (ü, ñ, chiffre…) : on ajoute sa touche, sinon il serait impossible à écrire.
   function keyboardHTML(word) {
+    maj = false;
     var rows = KB.slice(), have = KB.join(''), more = '';
     Array.from(keyOf(word || '')).forEach(function (c) { if (c !== ' ' && have.indexOf(c) < 0 && more.indexOf(c) < 0) more += c; });
     if (more) rows[rows.length - 1] = rows[rows.length - 1].replace('␣', more + '␣');
@@ -2464,9 +2472,27 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
       return '<div class="r">' + Array.from(row).map(function (k) {
         if (k === '⌫') return '<button class="touche douce wide" type="button" data-k="del" aria-label="Effacer la dernière lettre">' + ICON.del + '</button>';
         if (k === '␣') return '<button class="touche douce space" type="button" data-k=" ">espace</button>';
-        return '<button class="touche' + (r > 2 ? ' douce' : '') + '" type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>';
+        if (k === '⇧') return '<button class="touche douce wide maj" type="button" data-k="maj" aria-pressed="false" aria-label="Majuscule">' + ICON.maj + '</button>';
+        return '<button class="touche' + (r > 2 ? ' douce' : '') + (LETTER.test(k) ? ' l' : '') + '" type="button" data-k="' + esc(k) + '">' + esc(k) + '</button>';
       }).join('') + '</div>';
     }).join('') + '</div>';
+  }
+  // Touche majuscule : comme sur un téléphone, elle vaut pour la lettre suivante seulement (on la touche à nouveau pour l'annuler).
+  var maj = false;
+  function majShow() {
+    var kb = $('#kb'), b = kb && kb.querySelector('[data-k="maj"]');
+    if (kb) kb.classList.toggle('en-maj', maj);
+    if (b) b.setAttribute('aria-pressed', String(maj));
+  }
+  function avecMaj(k) {
+    if (maj && k.length === 1 && LETTER.test(k)) { k = k.toUpperCase(); maj = false; majShow(); }
+    return k;
+  }
+  // Touche du clavier à l'écran : la touche majuscule change l'état, les autres sont envoyées à fn.
+  function clavier(b, fn) {
+    var k = b.getAttribute('data-k');
+    if (k === 'maj') { maj = !maj; majShow(); sound('key'); return; }
+    fn(avecMaj(k));
   }
   function phaseWrite() {
     clearTimeout(hideTimer);
@@ -2481,7 +2507,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
       '<button class="btn btn-action" type="button" id="checkBtn">' + ICON.check + 'Vérifier</button></div>';
     renderTyped();
     $('#kb').addEventListener('mousedown', function (e) { e.preventDefault(); });
-    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) typeKey(k.getAttribute('data-k')); });
+    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) clavier(k, typeKey); });
     $('#checkBtn').addEventListener('click', check);
     if (!G.copy) $('#peekBtn').addEventListener('click', function () { G.views++; phaseSee(); });
   }
@@ -2506,12 +2532,12 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     var st = cur(), e = G.item.e, steps = G.item.steps;
     if (G.typed.length <= st.locked) return;
     // Mot entier écrit pendant un morceau : c'est juste aussi (avant, il était refusé et la dernière lettre du morceau clignotait).
-    if (st.piece && G.step < steps.length - 1 && keyOf(G.typed) === keyOf(e.w.w)) {
+    if (st.piece && G.step < steps.length - 1 && same(G.typed, e.w.w)) {
       if (G.copy) G.step = steps.length - 2; // recopié en le regardant : il reste à l'écrire de mémoire (étape « mot entier »)
       else { G.step = steps.length - 1; G.attempt = 0; } // écrit de mémoire : c'est l'essai du mot entier
       st = cur();
     }
-    var ok = keyOf(G.typed) === keyOf(st.target);
+    var ok = same(G.typed, st.target);
     var last = G.step === steps.length - 1;
     // Le premier essai du mot entier compte pour la répétition espacée.
     if (last && G.attempt === 0 && !G.item.again && !(e.k in G.results)) {
@@ -2557,7 +2583,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     G.copy = G.attempt >= 2;
     setCard('a-retenter', sayBtn() + '<div class="attempt"><small>Ton essai</small><p class="diff" style="font-size:' + fitSize(G.typed + '  ', 2.6) + '">' + diffHTML(ops) + '</p></div>' +
       '<div class="attempt"><small>Le mot</small><p class="word" style="font-size:' + fitSize(G.item.e.w.w, 3.2) + '">' + wordHTML(G.item.e.w, { later: st.piece && aim === st.target ? st.target.length : null, hl: hl }) + '</p></div>' + tipHTML());
-    var why = hl.length ? 'Regarde bien les lettres qui clignotent.' : extra > 1 ? 'Il y a des lettres en trop.' : 'Il y a une lettre en trop.';
+    var why = keyOf(G.typed) === keyOf(aim) ? 'Attention à la majuscule !' : hl.length ? 'Regarde bien les lettres qui clignotent.' : extra > 1 ? 'Il y a des lettres en trop.' : 'Il y a une lettre en trop.';
     $('#bottom').innerHTML = '<p class="feedback fix">' + (G.copy ? 'Presque ! Cette fois, tu le recopies en le regardant.' : 'Presque ! ' + why) + '</p>' +
       '<button class="btn btn-action" type="button" id="retryBtn">' + (G.copy ? 'Je le recopie' : 'Je réessaie') + '</button>';
     $('#retryBtn').addEventListener('click', function () {
@@ -2584,7 +2610,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     } else if (G.phase === 'write') {
       if (e.key === 'Backspace') { e.preventDefault(); typeKey('del'); }
       else if (e.key === 'Enter') { e.preventDefault(); check(); }
-      else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); typeKey(e.key === '’' ? "'" : e.key.toLowerCase()); }
+      else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); typeKey(avecMaj(e.key === '’' ? "'" : e.key)); }
     } else if (e.key === 'Enter') {
       var b = $('#seenBtn') || $('#retryBtn') || $('#nextBtn');
       if (b && document.activeElement !== b) { e.preventDefault(); b.click(); }
@@ -2876,7 +2902,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   });
   document.addEventListener('keydown', function (e) {
     if (!e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-    var k = e.key === 'Backspace' ? 'del' : e.key === '’' ? "'" : e.key.length === 1 ? e.key.toLowerCase() : null;
+    var k = e.key === 'Backspace' ? 'del' : e.key === 'Shift' ? 'maj' : e.key === '’' ? "'" : e.key.length === 1 ? e.key.toLowerCase() : null;
     if (k != null) eclaireTouche(toucheVisible(k));
   });
 })();

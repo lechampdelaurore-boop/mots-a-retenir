@@ -53,7 +53,7 @@ const keyOf = s => s.normalize('NFC').replace(/[’]/g, "'").replace(/\s+/g, ' '
       const mot = (await page.textContent('#card .word')).trim();
       await page.click('#seenBtn');
       await page.waitForSelector('#kb', { timeout: 8000 });
-      for (const ch of (faux ? mot + 'x' : mot).toLowerCase()) await page.click(`#kb [data-k="${ch}"]`);
+      for (const ch of (faux ? mot + 'x' : mot)) { if (ch !== ch.toLowerCase()) await page.click('#kb [data-k="maj"]'); await page.click(`#kb [data-k="${ch.toLowerCase()}"]`); }
       await page.click('#checkBtn');
       await page.waitForSelector(faux ? '#retryBtn' : '#nextBtn');
       return keyOf(mot);
