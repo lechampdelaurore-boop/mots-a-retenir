@@ -38,7 +38,7 @@ Les 11 dictées de la fiche « Listes des mots à apprendre » sont déjà dans 
 
 ## Dictée blanche
 
-Sur la page de chaque dictée, deux façons de s'entraîner : **Apprendre les mots** (quelques mots à la fois : je regarde, je cache, j'écris) et **Dictée blanche**.
+Sur la page de chaque dictée, trois façons de s'entraîner : **Apprendre les mots** (quelques mots à la fois : je regarde, je cache, j'écris), **Dictée blanche** et **Mots en phrases** (plus bas).
 
 - Tous les mots de la dictée (selon le groupe choisi) sont dictés à voix haute, dans le désordre, sans jamais être montrés. Un gros haut-parleur permet de réécouter. La voix dit le mot puis le redit avec son petit mot de la fiche (« an… un an ») ; les deux écritures sont acceptées.
 - On peut revenir au mot d'avant. À la fin, écran **« Je me relis »** : toucher un mot pour le réécouter et le changer.
@@ -46,6 +46,22 @@ Sur la page de chaque dictée, deux façons de s'entraîner : **Apprendre les mo
 - La dictée en cours est gardée (on peut l'arrêter et la reprendre). Le dernier score s'affiche sur la page de la dictée.
 - Elle compte dans la répétition espacée comme une séance : mot juste, il avance ; mot raté, il revient demain. Seul le premier essai de la journée compte.
 - Il faut un appareil qui sait lire à voix haute (synthèse vocale du navigateur).
+
+## Mots en phrases
+
+Le jour de la dictée, les mots de la liste arrivent dans un texte, et il faut les accorder : « les **grandes** tours », « les ampoules **brillaient** ». Ce mode entraîne justement ça.
+
+- La voix lit une phrase courte (bouton pour réécouter). La phrase s'affiche avec un trou, et le **mot de la liste** est montré (« grand »).
+- L'enfant écrit seulement la **bonne forme** du mot (« grandes »), avec le clavier de l'appli.
+- Juste : le mot apparaît en vert dans la phrase.
+- Erreur : le mot qui **commande l'accord** est souligné, une ligne explique pourquoi (« les tours ➜ féminin pluriel ➜ grand + es », « sujet : les ampoules ➜ pluriel, imparfait ➜ -aient », « après a (avoir), le participe passé ➜ -é »), puis l'enfant **réécrit** le mot. L'appli dit aussi si l'erreur est dans l'accord ou dans l'orthographe du mot.
+- Le mot raté revient à la fin de la séance **avec une autre phrase**, puis en premier à la séance suivante.
+- 10 phrases par séance, puis un bilan avec les mots à revoir. Le dernier score s'affiche sur la page de la dictée.
+- Ce qui est entraîné : les noms au singulier et au pluriel (-s, -x, -aux), les adjectifs et participes au masculin, féminin, singulier, pluriel, les verbes au présent, à l'imparfait, au futur, au passé composé et à l'infinitif (-é ou -er). Environ une phrase sur trois ne demande aucun changement (« chaque artiste ») : il faut vraiment chercher qui commande, pas ajouter -s partout.
+- Seulement les noms, adjectifs, participes et verbes de la liste : les mots invariables, les noms propres et les noms qu'on n'emploie pas au pluriel (le fer, l'eau…) n'ont pas de phrases. Les mots ajoutés à la main non plus.
+- Ce mode ne compte pas dans le trésor de mots : le trésor dit si le mot est bien écrit, ici on entraîne l'accord.
+
+Les 637 phrases (2 par nom, 3 par adjectif ou verbe) sont dans `index.html`, dans `PHRASES`. Format : `["fp", "[Les tours] du château sont très {grandes}."]` : le mot à écrire entre accolades (une barre sépare la fin d'un verbe : `{brill|aient}`), le mot qui commande l'accord entre crochets, et un code (`s`, `p` pour un nom ; `ms`, `fs`, `mp`, `fp` pour un adjectif ; `présent:3p`, `imparfait:3s`… pour un verbe ; `pc` après avoir ; `inf` pour l'infinitif). Quand une nouvelle dictée arrive, il faut écrire les phrases de ses mots en même temps.
 
 ## Les listes de mots
 
@@ -71,4 +87,5 @@ Les listes et les progrès restent dans le navigateur de l'appareil : aucun comp
 - `index.html` : toute l'appli (HTML, CSS et JavaScript, sans bibliothèque). Le haut du style reprend la charte commune des applis ; les 30 personnages de récompense sont dans le script.
 - `sw.js` et `manifest.webmanifest` : mode hors ligne et installation. Après une modification des fichiers de l'appli, changer la valeur de `CACHE` dans `sw.js`.
 - `fonts/` : polices Fredoka et Nunito (licence SIL Open Font License, voir les fichiers `OFL-*.txt`).
+- `tests/phrases.cjs` : vérifie les phrases de « Mots en phrases » (un seul mot à écrire, un seul donneur, forme cohérente avec le code, tous les mots des dictées couverts), puis joue une séance à 7 tailles de téléphone et affiche les 637 phrases pour vérifier que rien n'est coupé. Lancé lui aussi après chaque mise en ligne.
 - `tests/telephone.cjs` et `.github/workflows/test-telephone.yml` : après chaque mise en ligne, GitHub ouvre le site publié dans Chrome au format téléphone (7 tailles d'écran) et déroule un mot (voir, écrire, se tromper, recopier) en vérifiant qu'il n'y a ni ascenseur ni erreur dans la console. Résultat et captures dans l'onglet Actions. Lancement local : `npm install --no-save playwright && node tests/telephone.cjs`.
