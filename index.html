@@ -383,7 +383,7 @@ h2 { font-size: 1.4rem; }
 /* Séance */
 body.playing .wrap { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 body.playing .entete { display: none; }
-#play, #blanche {
+#play, #blanche, #phrases {
   --pads: calc(max(12px, env(safe-area-inset-top)) + max(12px, env(safe-area-inset-bottom)));
   height: calc(100vh - var(--pads));
   height: calc(100dvh - var(--pads));
@@ -448,7 +448,7 @@ body.playing .entete { display: none; }
 .actions { display: flex; gap: 10px; }
 .actions .btn { flex: 1; }
 @media (max-height: 760px) {
-  #play, #blanche { gap: 10px; }
+  #play, #blanche, #phrases { gap: 10px; }
   .kb .touche { min-height: 43px; font-size: 1.25rem; }
   .typed { min-height: 54px; font-size: 1.8rem; }
   .bottom { gap: 8px; }
@@ -481,6 +481,53 @@ body.playing .entete { display: none; }
 @keyframes hp { 50% { transform: scale(1.06); } }
 .calme .hp.parle { animation: none; }
 .feedback.doux { color: var(--muted); font-size: 1rem; }
+
+/* Mots en phrases : le mot de la liste, accordé dans une phrase */
+.mode.accords .ico { background: var(--p-lilas); }
+#phrases .card { gap: 10px; justify-content: flex-start; padding-top: 10px; }
+#phrases .card > .phrase { margin-top: auto; }
+#phrases .card > :last-child { margin-bottom: auto; }
+/* L'étiquette et le haut-parleur sur une ligne : la phrase ne passe jamais dessous. */
+.ptete { align-self: stretch; display: flex; align-items: center; gap: 8px; }
+.ptete .etiquette { flex: 1; margin: 0; text-align: left; padding-left: 4px; }
+.ptete .say-btn { position: static; flex: none; }
+.phrase { font: 700 clamp(1.15rem, 5.2vw, 1.45rem)/1.5 var(--lecture); margin: 0; max-width: 32ch; overflow-wrap: anywhere; }
+.phrase .nw { white-space: nowrap; }
+.phrase .trou { display: inline-block; min-width: 3.6em; height: 1em; border-bottom: 4px dashed var(--muted); vertical-align: baseline; }
+.phrase .donneur, .pourquoi .d { text-decoration: underline 4px var(--action); text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.phrase .cible { color: var(--good-ink); background: var(--tint-good); border-radius: 8px; padding: 0 4px; }
+.liste { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; margin: 0; font-weight: 800; color: var(--muted); }
+.liste b { font: 900 1.3rem var(--lecture); color: var(--ink); background: var(--surface2); border: var(--bord) solid var(--line); border-radius: 12px; padding: 1px 12px; }
+.pourquoi { margin: 0; background: var(--surface2); border: var(--bord) solid var(--line); border-radius: 16px; padding: 8px 12px; font-weight: 800; font-size: 1.05rem; line-height: 1.45; }
+.pourquoi em { font-style: normal; color: var(--good-ink); white-space: nowrap; }
+.essai { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
+.essai small { font-weight: 800; color: var(--muted); }
+.essai .diff { font-size: 1.5rem; white-space: normal; overflow-wrap: anywhere; }
+.essai .faux { color: var(--muted); text-decoration: line-through 3px; }
+.essai .manque { display: inline-block; width: .6em; height: 1em; border: 3px dashed var(--muted); border-radius: 6px; margin-left: 2px; vertical-align: -2px; }
+.pourquoi .nw { white-space: nowrap; }
+.pf li { padding: 10px 12px; gap: 6px; }
+#pCard.dense { gap: 5px; padding-top: 6px; padding-bottom: 6px; }
+#pCard.dense .phrase { font-size: 1.05rem; line-height: 1.35; }
+#pCard.dense .pourquoi { font-size: .92rem; padding: 4px 10px; line-height: 1.35; }
+#pCard.dense .essai .diff { font-size: 1.25rem; }
+#pCard.dense .liste b { font-size: 1.1rem; }
+#pCard.dense2 .ptete .etiquette { font-size: .65rem; }
+#pCard.dense2 .ptete .say-btn { width: 32px; height: 32px; }
+#pCard.dense2 .phrase { font-size: .98rem; }
+#pCard.dense2 .pourquoi { font-size: .85rem; }
+#pCard.dense2 .liste { font-size: .85rem; gap: 2px 6px; }
+#pCard.dense2 .liste b { font-size: 1rem; padding: 0 8px; }
+.pf .phrase { font-size: 1.1rem; }
+@media (max-height: 640px) {
+  #phrases .card { gap: 6px; padding-top: 6px; padding-bottom: 8px; }
+  .ptete .say-btn { width: 36px; height: 36px; }
+  .ptete .say-btn svg { width: 20px; height: 20px; }
+  .phrase { font-size: 1.08rem; line-height: 1.4; }
+  .pourquoi { font-size: .95rem; padding: 5px 10px; }
+  .liste b { font-size: 1.15rem; }
+  .essai .diff { font-size: 1.3rem; }
+}
 .relire { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .relire button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 12px; font: inherit; color: inherit; text-align: left; cursor: pointer;
   background: var(--surface2); border: var(--bord) solid var(--line); border-radius: 16px; }
@@ -714,9 +761,11 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
         <div class="modes">
           <button class="mode" type="button" id="dGo" disabled><span class="ico" aria-hidden="true">📖</span><span><span class="t">Apprendre les mots</span><span class="hint">Quelques mots à la fois : je regarde, je cache, j'écris.</span></span></button>
           <button class="mode oreille" type="button" id="dBlanche" disabled><span class="ico" aria-hidden="true">🎧</span><span><span class="t" id="dBlancheNom"></span><span class="hint" id="dBlancheSub"></span></span></button>
+          <button class="mode accords" type="button" id="dPhrases" disabled><span class="ico" aria-hidden="true">🧩</span><span><span class="t">Mots en phrases</span><span class="hint" id="dPhrasesSub"></span></span></button>
         </div>
         <p class="hint" id="dBlancheLast" hidden></p>
         <button class="link" type="button" id="dBlancheReset" hidden>Recommencer à zéro</button>
+        <p class="hint" id="dPhrasesLast" hidden></p>
       </div>
       <button class="btn" type="button" id="dBack">Retour</button>
     </section>
@@ -763,6 +812,38 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
       <button class="btn btn-action" type="button" id="cRedo"></button>
       <button class="btn btn-doux" type="button" id="cLearn"></button>
       <button class="btn" type="button" id="cBack">Retour à la dictée</button>
+    </section>
+
+    <!-- Mots en phrases : écrire le mot de la liste, accordé dans une phrase -->
+    <section id="phrases" hidden>
+      <div class="playbar">
+        <button class="rond" type="button" id="pQuit" aria-label="Arrêter">✕</button>
+        <div class="barre" role="progressbar" aria-label="Phrases de la séance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pMeter"><i id="pBar"></i></div>
+        <span class="count" id="pCount"></span>
+      </div>
+      <div class="scene"><div class="card" id="pCard"></div></div>
+      <div class="bottom" id="pBottom"></div>
+    </section>
+
+    <!-- Mots en phrases : bilan -->
+    <section id="pFin" class="stack" hidden>
+      <div class="panel">
+        <div class="done-top">
+          <svg viewBox="0 0 100 100" id="pfArt" aria-hidden="true"></svg>
+          <h2 id="pfTitle"></h2>
+          <p class="hint" id="pfSub"></p>
+        </div>
+      </div>
+      <div class="panel" id="pfKoPanel">
+        <h2>À revoir</h2>
+        <ul class="corr pf" id="pfKo"></ul>
+      </div>
+      <div class="panel" id="pfOkPanel">
+        <h2>Justes du premier coup</h2>
+        <ul class="chips" id="pfOk"></ul>
+      </div>
+      <button class="btn btn-action" type="button" id="pfMore">Encore des phrases</button>
+      <button class="btn" type="button" id="pfBack">Retour à la dictée</button>
     </section>
 
     <!-- Espace parent -->
@@ -1070,6 +1151,266 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   // Catégories : N noms, A adjectifs et participes passés, V verbes, I mots invariables.
   // Un mot : 'mot' ou ['mot à écrire', 'astuce montrée avec le mot'].
   var DICTEES = [{"n":1,"t":"La Tour Eiffel","g":{"rj":{"N":[["construction","la construction"],["tour","la tour"],["an","un an"],["fer","le fer"],["tonne","la tonne"],["peinture","la peinture"],["dizaine","la dizaine"],["centaine","la centaine"]],"V":["se terminer","nécessiter"],"I":["plusieurs","ainsi","plus"]},"vert":{"N":[["sommet","le sommet"],["mètre","le mètre"],["nuit","la nuit"],["heure","l'heure"],["millier","le millier"],["ampoule","l'ampoule"],["ciel","le ciel"]],"V":["briller","rayonner"],"I":["au-dessus","chaque","dans"]},"violet":{"N":[["million","le million"],["début","le début"],["monument","le monument"],["pays","le pays"]],"A":["célèbre"],"I":["même","avec"]}}},{"n":2,"t":"L'amphithéâtre de Nîmes","g":{"rj":{"N":[["siècle","le siècle"],["époque","une époque"],["Gaule","la Gaule"],["étage","l'étage"],["hauteur","la hauteur"],["mètre","le mètre"],["spectateur","le spectateur"]],"A":[["premier","le Ier (premier)"],"construit",["romain","romain / romaine"]],"V":["compter","accueillir"],"I":["jusqu'à"]},"vert":{"N":[["Gallo-Romain","le Gallo-Romain"],["combat","un combat"],["gladiateur","le gladiateur"],["animal","un animal / des animaux"],["bataille","une bataille"],["arène","une arène"],["eau","l'eau"]],"A":["plein","violent"],"V":["assister"],"I":["peut-être","même","grâce"]},"violet":{"N":[["gradin","le gradin"],["galerie","une galerie"],["intérieur","l'intérieur"],["spectateur","le spectateur"],["riche","un riche"],["pauvre","un pauvre"]],"V":["accéder","s'installer"],"I":["en haut","en bas"]}}},{"n":3,"t":"La cathédrale de Reims","g":{"rj":{"N":[["cathédrale","la cathédrale"],["lieu","le lieu"],["France","la France"],["démonstration","une démonstration"],["art","l'art"],["édifice","l'édifice"],["ciel","le ciel"],["lumière","la lumière"]],"A":["gothique",["connu","connu / connue"]],"V":["être","élever","faire","entrer"],"I":["aussi","comme","vers","toujours","plus"]},"vert":{"N":[["Révolution","la Révolution"],["vitrail","un vitrail / des vitraux"]],"A":[["français","français / française"],["bombardé","bombardé / bombardée"],["restauré","restauré / restaurée"],["ancien","ancien(s)"],["moderne","moderne(s)"]],"I":["pendant","lors","mais","ensuite"]},"violet":{"N":[["soir","le soir"],["Moyen-Âge","le Moyen-Âge"],"chacun"],"A":[["illuminé","illuminé / illuminée"],["peint","peint / peinte"]],"V":["voir"],"I":["aujourd'hui","chaque","afin","entièrement"]}}},{"n":4,"t":"La Grotte de Lascaux","g":{"rj":{"N":[["an","un an"],["artiste","un artiste"],["peinture","une peinture"],["grotte","la grotte"],["animal","un animal / des animaux"],["signe","un signe"]],"A":["réalisé",["pariétal","pariétal / pariétaux / pariétale(s)"],["impressionnant","impressionnant(s) / impressionnante(s)"],"nombreux","mystérieux"],"V":["voir"],"I":["jadis","il y a","plus","mais","aussi"]},"vert":{"N":[["être","un être / des êtres"],["Préhistoire","la Préhistoire"],["main","une main"],["personnage","un personnage"],["scène","la scène"],["combat","le combat"],["chasseur","un chasseur"],["bison","un bison"]],"A":[["humain","humain(s)"],["entier","entier(s)"],"blessé"],"V":["raconter"],"I":["souvent","pendant","mais","très","peu","au fond","entre"]},"violet":{"N":[["homme","l'homme"],["spécialiste","un spécialiste"]],"A":["dessiné"],"V":["étonner"],"I":["beaucoup","précisément"]}}},{"n":5,"t":"Les Quatre Saisons","g":{"rj":{"N":[["musique","la musique"],["Europe","l'Europe"],["instrument","un instrument"],["mélodie","une mélodie"],["violon","un violon"]],"A":["classique",["différent","différent(s) / différente(s)"]],"V":["composer","jouer"],"I":["ensemble","chaque"]},"vert":{"N":[["arrivée","l'arrivée"],["printemps","le printemps"],["oiseau","un oiseau / des oiseaux"],["été","l'été"],["insecte","un insecte"],["orage","l'orage"],["pluie","la pluie"]],"A":[["premier","premier / première"],"deuxième",["fleuri","fleuri(s) / fleurie(s)"],["petit","petit(s)"],["affolé","affolé(s)"],["fort","fort(e)"]],"V":["décrire","se coucher"],"I":["d'abord","ensuite","sous"]},"violet":{"N":[["automne","l'automne"],["chasseur","un chasseur"],["chien","le chien"],["neige","la neige"],["hiver","l'hiver"],["froid","le froid"]],"A":["troisième","dernier",["fidèle","fidèle(s)"],["long","long / longue"]],"V":["raconter"],"I":["dans","avec","enfin"]}}},{"n":6,"t":"La trahison des images","g":{"rj":{"N":[["fête","la fête"],["année","une année"],["femme","une femme"],["modèle","un modèle"],["artiste","un artiste"]],"A":[["forain","forain / foraine"],"belge"],"V":["rencontrer","rêver","devenir"],"I":["quand","plus","tard","plusieurs"]},"vert":{"N":[["affiche","une affiche"],["publicité","une publicité"],["époux","un époux"],["France","la France"],"Paris"],"A":[["entier","entier / entière"]],"V":["déménager","gagner","dessiner","s'installer"],"I":["d'abord","ensuite","près","là"]},"violet":{"N":[["peintre","un peintre"],["poète","un poète"],["écrivain","un écrivain"],["musicien","un musicien"],["rêve","le rêve"],["imagination","l'imagination"],["hasard","le hasard"],["mot","le mot"],["image","l'image"]],"A":["étrange"],"V":["s'intéresser","jouer"],"I":["comme","avec"]}}},{"n":7,"t":"Persée et Méduse","g":{"rj":{"N":[["tête","la tête"],["mère","sa mère"],["créature","une créature"],["cheveu","le cheveu / les cheveux"],["serpent","un serpent"],["pierre","une pierre"]],"A":[["monstrueux","monstrueux / monstrueuse"],["vivant","vivant(s) / vivante(s)"]],"V":["devoir","apporter","épouser","regarder"],"I":["celui-ci","dont","aussitôt"]},"vert":{"N":[["dieu","un dieu / des dieux"],["conseil","un conseil"],["objet","un objet"],["sandale","une sandale"],["montagne","une montagne"],["casque","son casque"]],"A":[["magique","magique(s)"],["ailé","ailé(s) / ailée(s)"],"invisible"],"V":["donner","rejoindre","habiter","se coiffer","être"],"I":["avec","puis","afin"]},"violet":{"N":[["bouclier","le bouclier"],["reflet","le reflet"]],"A":[["pétrifié","pétrifié(e)"],"terrible"],"V":["pouvoir","risquer","bondir"],"I":["sans","soudain"]}}},{"n":8,"t":"La Naissance de Vénus","g":{"rj":{"N":[["tableau","ce tableau"],["scène","une scène"],["naissance","la naissance"],["déesse","une déesse"],["beauté","la beauté"],["coquillage","un coquillage"],["rivage","le rivage"],["vent","le vent"]],"A":[["inspiré","inspiré(e)"],"gigantesque",["guidé","guidé(e)"]],"V":["représenter","naviguer"],"I":["sur","celui-ci","vers"]},"vert":{"N":[["chevelure","sa chevelure"],["gauche","la gauche"],["dieu","le dieu"],["vent","le vent"],["femme","sa femme"],["fleur","une fleur"]],"A":[["habillé","habillé(e)"],["long","long / longue"]],"V":["distinguer","souffler"],"I":["seulement","à côté","autour"]},"violet":{"N":[["droite","la droite"],["œuvre","l'œuvre"],["arrivée","l'arrivée"],["printemps","le printemps"]],"A":[["grand","grand(e)"],["fleuri","fleuri(e)"]],"V":["guetter","recouvrir"],"I":["également"]}}},{"n":9,"t":"Le château de Bonaguil","g":{"rj":{"N":[["Moyen-Âge","le Moyen-Âge"],["château","le château"],["habitant","un habitant"],["hauteur","une hauteur"],["vue","une vue"],["région","la région"],["rempart","un rempart"],["tour","une tour"]],"A":["fort","plongeant","large","construit"],"V":["protéger"],"I":["ainsi","plusieurs"]},"vert":{"N":[["ennemi","un ennemi / des ennemis"],["seigneur","le seigneur"],["famille","sa famille"],["donjon","le donjon"]],"A":["haut"],"V":["permettre","voir","être","surgir","loger"],"I":["sans","lorsque","quelquefois","souvent"]},"violet":{"N":[["travail","le travail / les travaux"],["villageois","le villageois"],["cas","un cas"],["danger","le danger"],["puissance","la puissance"],["argent","de l'argent"]],"A":[["prestigieux","prestigieux / prestigieuse"],"grand"],"V":["se réfugier"],"I":["parfois","aussi","plus"]}}},{"n":10,"t":"Jaune-rouge-bleu","g":{"rj":{"N":[["jour","un jour"],["atelier","son atelier"],["tableau","un tableau"],["sens","le sens"],["réalité","la réalité"]],"A":[["subjugué","subjugué / subjuguée"],["intéressant","intéressant / intéressante"],["débarrassé","débarrassé / débarrassée"]],"V":["raconter","chercher","représenter"],"I":["à l'envers","plus","dans"]},"vert":{"N":[["couleur","la couleur"],["émotion","une émotion"],["composition","la composition"],["ligne","la ligne"],["gauche","la gauche"],["droite","la droite"]],"A":[["géométrique","géométrique(s)"],["utilisé","utilisé / utilisée"],["organisé","organisé(e)"],"brisé","chaud","froid"],"V":["traduire"],"I":["pour"]},"violet":{"N":[["rectangle","un rectangle"],["croix","une croix"],["cercle","un cercle"],["cœur","le cœur"],["image","une image"],["imagination","son imagination"]],"A":["jaune","rouge","bleu"],"V":["pouvoir","voir"],"I":["mais","selon"]}}},{"n":11,"t":"Summertime","g":{"rj":{"N":[["début","le début"],["siècle","un siècle"],["Amérique","l'Amérique"],["artiste","un artiste"],["jazz","le jazz"],["chant","un chant"],["esclave","un esclave"],["Afrique","l'Afrique"],["force","la force"],["champ","un champ / des champs"]],"A":["noir"],"V":["inventer","s'inspirer","travailler"],"I":["pour","dans"]},"vert":{"N":[["instrument","un instrument"],["guitare","la guitare"],["trompette","la trompette"],["piano","le piano"],["batterie","la batterie"],["rôle","un rôle"],["musique","la musique"]],"A":["important"],"V":["écouter","entendre"],"I":["quand","surtout","comme","très","encore","aujourd'hui"]},"violet":{"N":[["possibilité","la possibilité"]],"V":["improviser","jouer"],"I":["quelquefois","sans","au fur et à mesure"]}}}];
+  // Mots en phrases : pour chaque mot (sorte:mot), des phrases [code, texte]. {mot} = à écrire (| sépare la fin du verbe), [donneur] = qui commande l'accord.
+  // Codes : s/p (nom), ms/fs/mp/fp (adjectif, participe), temps:personne (verbe), pc (participe après avoir), inf (infinitif).
+  var PHRASES = {
+    "N:construction": [["p","On voit [plusieurs] {constructions} en bois près du fleuve."],["s","La tour Eiffel est [une] {construction} en fer."]],
+    "N:tour": [["p","Le château a [quatre] {tours} rondes."],["s","On voit [la] {tour} Eiffel depuis le pont."]],
+    "N:an": [["p","La construction a duré [deux] {ans}."],["s","Ce travail a duré [un] {an} entier."]],
+    "N:tonne": [["p","La tour pèse plus de [dix mille] {tonnes}."],["s","Ce camion transporte [une] {tonne} de sable."]],
+    "N:peinture": [["p","On admire [des] {peintures} anciennes dans la grotte."],["s","[Chaque] {peinture} raconte une histoire."]],
+    "N:dizaine": [["p","[Plusieurs] {dizaines} d'ouvriers travaillaient sur la tour."],["s","Il reste [une] {dizaine} de marches avant le sommet."]],
+    "N:centaine": [["p","[Des] {centaines} de visiteurs attendent devant la tour."],["s","Nous avons lu [une] {centaine} de pages."]],
+    "N:sommet": [["p","Les alpinistes ont atteint [deux] {sommets} cette semaine."],["s","Le vent souffle fort [au] {sommet} de la tour."]],
+    "N:mètre": [["p","La tour mesure plus de [trois cents] {mètres}."],["s","Le mur fait [un] {mètre} de haut."]],
+    "N:nuit": [["p","Nous avons dormi [trois] {nuits} sous la tente."],["s","[Cette] {nuit}, la tour brille de mille feux."]],
+    "N:heure": [["p","Le voyage a duré [deux] {heures}."],["s","[Chaque] {heure}, la tour scintille."]],
+    "N:millier": [["p","[Des] {milliers} de touristes visitent Paris."],["s","Nous avons planté [un] {millier} d'arbres."]],
+    "N:ampoule": [["p","[Des] {ampoules} brillent sur toute la tour."],["s","Papa change [l']{ampoule} de la cuisine."]],
+    "N:million": [["p","[Des] {millions} de visiteurs viennent chaque année."],["s","Cette ville compte [un] {million} d'habitants."]],
+    "N:monument": [["p","Paris possède [de nombreux] {monuments} célèbres."],["s","[Ce] {monument} attire beaucoup de visiteurs."]],
+    "N:pays": [["p","Les visiteurs viennent [de tous les] {pays}."],["s","La France est [un] {pays} d'Europe."]],
+    "A:célèbre": [["fs","[Cette tour] est très {célèbre}."],["mp","[Ces peintres] sont {célèbres} dans le monde entier."],["fp","Nous visitons des [églises] {célèbres}."]],
+    "V:se terminer": [["présent:3p","[Les travaux] se {termin|ent} demain."],["imparfait:3s","[La fête] se {termin|ait} tard dans la nuit."],["inf","Le film [va] bientôt se {terminer}."]],
+    "V:nécessiter": [["présent:3p","[Ces travaux] {nécessit|ent} beaucoup d'argent."],["pc","La construction [a] {nécessité} trois cents ouvriers."],["imparfait:3s","[Cette peinture] {nécessit|ait} beaucoup de soin."]],
+    "V:briller": [["imparfait:3p","Dans la nuit, [les ampoules] {brill|aient} au sommet de la tour."],["présent:3s","Ce soir, [la tour] {brill|e} de toutes ses lumières."],["inf","Les étoiles commencent [à] {briller} dans le ciel."]],
+    "V:rayonner": [["présent:3p","[Les lumières] {rayonn|ent} au-dessus de Paris."],["futur:3s","Demain, [le soleil] {rayonn|era} sur la ville."],["pc","La tour [a] {rayonné} toute la nuit."]],
+    "N:siècle": [["p","Ce château a été construit il y a [plusieurs] {siècles}."],["s","[Au] {siècle} dernier, il n'y avait pas d'ordinateurs."]],
+    "N:époque": [["p","Les maisons ont changé selon [les] {époques}."],["s","Les Romains vivaient en Gaule à [cette] {époque}."]],
+    "N:étage": [["p","L'amphithéâtre a [deux] {étages}."],["s","Ma chambre est [au] premier {étage}."]],
+    "N:hauteur": [["p","Les tours n'ont pas [les mêmes] {hauteurs}."],["s","Le château est construit sur [une] {hauteur}."]],
+    "N:spectateur": [["p","[Vingt mille] {spectateurs} pouvaient entrer dans l'arène."],["s","[Chaque] {spectateur} avait sa place sur les gradins."]],
+    "N:Gallo-Romain": [["p","[Les] {Gallo-Romains} aimaient les jeux du cirque."],["s","[Un] {Gallo-Romain} vendait du pain près de l'arène."]],
+    "N:combat": [["p","Les gladiateurs livraient [des] {combats} terribles."],["s","[Ce] {combat} a duré une heure."]],
+    "N:gladiateur": [["p","[Deux] {gladiateurs} entrent dans l'arène."],["s","[Le] {gladiateur} salue la foule."]],
+    "N:animal": [["p","On voyait [deux] {animaux} dans l'arène."],["s","[Chaque] {animal} avait sa cage."]],
+    "N:bataille": [["p","L'armée romaine a gagné [de nombreuses] {batailles}."],["s","[Cette] {bataille} a duré trois jours."]],
+    "N:arène": [["p","Les Romains ont construit [des] {arènes} dans toute la Gaule."],["s","Le gladiateur entre dans [l']{arène}."]],
+    "N:gradin": [["p","Les spectateurs s'assoient sur [les] {gradins}."],["s","Il reste une place sur [le] dernier {gradin}."]],
+    "N:galerie": [["p","Le château a [plusieurs] {galeries}."],["s","Nous marchons dans [une] longue {galerie}."]],
+    "N:riche": [["p","[Les] {riches} avaient les meilleures places."],["s","[Un] {riche} donnait des pièces aux pauvres."]],
+    "N:pauvre": [["p","[Les] {pauvres} s'asseyaient tout en haut."],["s","Le seigneur a aidé [un] {pauvre} qui avait faim."]],
+    "A:premier": [["fp","Les {premières} [notes] de la chanson sont douces."],["fs","C'est la {première} [fois] que je vois la mer."],["mp","Les {premiers} [spectateurs] arrivent tôt."]],
+    "A:construit": [["fs","[La tour] a été {construite} en deux ans."],["mp","[Ces châteaux] ont été {construits} il y a très longtemps."],["ms","[Ce pont] est {construit} en pierre."]],
+    "A:romain": [["fs","La Gaule était une [province] {romaine}."],["mp","Les [soldats] {romains} marchaient en rang."],["fp","On a trouvé des [pièces] {romaines} dans le jardin."]],
+    "A:plein": [["fs","[La salle] est {pleine} de monde."],["mp","[Les paniers] sont {pleins} de fruits."],["ms","[Mon verre] est {plein} d'eau."]],
+    "A:violent": [["ms","Un [vent] {violent} souffle sur la ville."],["fp","[Les tempêtes] sont {violentes} en hiver."],["mp","[Les combats] étaient très {violents}."]],
+    "V:compter": [["présent:3s","[Mon petit frère] {compt|e} jusqu'à cent."],["imparfait:3p","[Les gardiens] {compt|aient} les spectateurs."],["inf","Ma petite sœur [sait] {compter} jusqu'à vingt."]],
+    "V:accueillir": [["présent:3p","[Les arènes] {accueill|ent} encore des spectacles."],["imparfait:3s","[L'amphithéâtre] {accueill|ait} vingt mille spectateurs."],["inf","La ville [va] {accueillir} un grand concert."]],
+    "V:assister": [["imparfait:3p","[Les Romains] {assist|aient} aux combats."],["présent:1p","[Nous] {assist|ons} à un spectacle."],["pc","Mes parents [ont] {assisté} au concert."]],
+    "V:accéder": [["présent:3s","[On] {accèd|e} au sommet par un escalier."],["imparfait:3p","[Les pauvres] {accéd|aient} aux gradins par une galerie."],["inf","Il est difficile [d']{accéder} au donjon."]],
+    "V:s'installer": [["présent:3p","[Les spectateurs] s'{install|ent} sur les gradins."],["imparfait:3s","[Le public] s'{install|ait} en silence."],["inf","Nous [allons] nous {installer} près de la fenêtre."]],
+    "N:cathédrale": [["p","La France compte [de nombreuses] {cathédrales}."],["s","[Cette] {cathédrale} est très ancienne."]],
+    "N:lieu": [["p","Nous avons visité [plusieurs] {lieux} célèbres."],["s","Ce parc est [un] {lieu} calme."]],
+    "N:démonstration": [["p","Le professeur fait [des] {démonstrations} au tableau."],["s","Le cuisinier fait [une] {démonstration} de cuisine."]],
+    "N:art": [["p","La peinture et la musique sont [des] {arts}."],["s","Il aime beaucoup [l']{art} moderne."]],
+    "N:édifice": [["p","Les Romains ont construit [de grands] {édifices}."],["s","[Cet] {édifice} a huit cents ans."]],
+    "N:lumière": [["p","[Les] {lumières} de la ville brillent la nuit."],["s","[La] {lumière} entre par la fenêtre."]],
+    "N:vitrail": [["p","[Les] {vitraux} de la cathédrale sont colorés."],["s","[Ce] {vitrail} représente un roi."]],
+    "N:soir": [["p","Nous jouons dehors [tous les] {soirs}."],["s","[Ce] {soir}, nous allons au théâtre."]],
+    "A:gothique": [["fs","Reims a une [cathédrale] {gothique}."],["fp","[Ces églises] {gothiques} sont très hautes."],["mp","On admire les [monuments] {gothiques}."]],
+    "A:connu": [["fs","[Cette chanson] est très {connue}."],["mp","[Ces artistes] sont {connus} partout."],["ms","C'est un [lieu] {connu} des touristes."]],
+    "A:français": [["fs","[Ma voisine] est {française}."],["mp","Les [villages] {français} sont souvent fleuris."],["fp","J'aime les [chansons] {françaises}."]],
+    "A:bombardé": [["fs","[La cathédrale] a été {bombardée} pendant la guerre."],["mp","[Les ponts] ont été {bombardés}."],["ms","[Le village] a été {bombardé} par des avions."]],
+    "A:restauré": [["fs","[La façade] a été {restaurée} l'an dernier."],["mp","Les [tableaux] {restaurés} sont exposés au musée."],["fp","[Les statues] sont {restaurées} avec soin."]],
+    "A:ancien": [["fs","Nous habitons une [maison] {ancienne}."],["mp","[Ces livres] sont très {anciens}."],["fp","Les [pierres] {anciennes} sont grises."]],
+    "A:moderne": [["ms","Mon père a un [téléphone] {moderne}."],["fp","Les [villes] {modernes} ont de hauts immeubles."],["mp","Les [vitraux] {modernes} sont très colorés."]],
+    "A:illuminé": [["fs","Le soir, [la tour] est {illuminée}."],["mp","Les [monuments] {illuminés} brillent dans la nuit."],["fp","[Les rues] sont {illuminées} pour Noël."]],
+    "A:peint": [["fs","[La porte] est {peinte} en bleu."],["mp","Les [murs] {peints} sont encore frais."],["fp","On voit des [statues] {peintes} de toutes les couleurs."]],
+    "V:être": [["présent:3p","[Les vitraux] {sont} de toutes les couleurs."],["imparfait:3s","Autrefois, [la ville] {ét|ait} plus petite."],["futur:1p","Demain, [nous] {ser|ons} en vacances."]],
+    "V:élever": [["présent:3p","[Mes grands-parents] {élèv|ent} des moutons."],["imparfait:3s","[Le fermier] {élev|ait} des vaches."],["inf","On a décidé [d']{élever} une statue sur la place."]],
+    "V:faire": [["présent:3p","[Les enfants] {font} du vélo."],["imparfait:3s","[Mon grand-père] {fais|ait} son pain."],["pc","Les ouvriers [ont] {fait} un travail énorme."]],
+    "V:entrer": [["présent:3p","[Les visiteurs] {entr|ent} dans la cathédrale."],["imparfait:3s","[La lumière] {entr|ait} par les vitraux."],["inf","Il est interdit [d']{entrer} dans la grotte."]],
+    "V:voir": [["présent:3p","[Les touristes] {voi|ent} la tour de loin."],["pc","Nous [avons] {vu} un bel arc-en-ciel."],["futur:2p","Demain, [vous] {verr|ez} la mer."]],
+    "N:artiste": [["p","[Ces] {artistes} jouent dans la rue."],["s","[Chaque] {artiste} joue un morceau différent."]],
+    "N:grotte": [["p","On a découvert [plusieurs] {grottes} dans la montagne."],["s","[Cette] {grotte} est très sombre."]],
+    "N:signe": [["p","Les hommes dessinaient [des] {signes} sur les murs des grottes."],["s","Il me fait [un] {signe} de la main."]],
+    "N:être": [["p","Les plantes sont [des] {êtres} vivants."],["s","L'homme est [un] {être} humain."]],
+    "N:main": [["p","Lave-toi [les] {mains} avant de manger."],["s","Il tient une bougie dans [sa] {main}."]],
+    "N:personnage": [["p","Ce livre a [beaucoup de] {personnages}."],["s","[Mon] {personnage} préféré est le chevalier."]],
+    "N:scène": [["p","Les murs montrent [des] {scènes} de chasse."],["s","Les acteurs entrent sur [la] {scène}."]],
+    "N:chasseur": [["p","[Trois] {chasseurs} suivent un bison."],["s","[Le] {chasseur} lance sa flèche."]],
+    "N:bison": [["p","On voit [deux] {bisons} sur le mur de la grotte."],["s","[Un] {bison} immense est peint sur la paroi."]],
+    "N:homme": [["p","[Les] {hommes} préhistoriques vivaient de la chasse."],["s","[Cet] {homme} est un grand peintre."]],
+    "N:spécialiste": [["p","[Des] {spécialistes} étudient la grotte."],["s","Ma tante est [une] {spécialiste} des oiseaux."]],
+    "A:réalisé": [["fs","[Cette peinture] a été {réalisée} il y a longtemps."],["mp","Les [dessins] {réalisés} en classe sont affichés."],["ms","[Ce film] est {réalisé} par une jeune femme."]],
+    "A:pariétal": [["fp","On admire les [peintures] {pariétales} de Lascaux."],["ms","Un [dessin] {pariétal} représente un cheval."],["mp","Les [dessins] {pariétaux} sont très anciens."]],
+    "A:impressionnant": [["fs","[La grotte] est {impressionnante}."],["mp","[Les animaux] peints sont {impressionnants}."],["fp","[Ces montagnes] sont {impressionnantes}."]],
+    "A:nombreux": [["fp","Il y a de {nombreuses} [peintures] dans la grotte."],["mp","De {nombreux} [visiteurs] viennent chaque été."],["ms","[Le public] est {nombreux} ce soir."]],
+    "A:mystérieux": [["fs","[Cette grotte] est {mystérieuse}."],["mp","[Ces signes] restent {mystérieux}."],["fp","On a trouvé des [traces] {mystérieuses}."]],
+    "A:humain": [["mp","Les [êtres] {humains} vivent sur la Terre."],["fs","La [voix] {humaine} est un bel instrument."],["fp","On voit des [mains] {humaines} sur la paroi."]],
+    "A:entier": [["fs","Il a mangé une [pizza] {entière}."],["mp","Ils ont joué des [jours] {entiers}."],["fp","Elle lit des [pages] {entières} sans s'arrêter."]],
+    "A:blessé": [["ms","Un [chasseur] {blessé} est couché par terre."],["fs","[La biche] est {blessée} à la patte."],["mp","Les [soldats] {blessés} sont soignés."]],
+    "A:dessiné": [["fs","[Cette carte] est {dessinée} à la main."],["mp","Les [animaux] {dessinés} sur les murs sont magnifiques."],["fp","Mon frère lit des [bandes] {dessinées}."]],
+    "V:raconter": [["présent:3p","[Les dessins] {racont|ent} une chasse."],["pc","Grand-mère nous [a] {raconté} une histoire."],["inf","Papa [aime] {raconter} des blagues."]],
+    "V:étonner": [["présent:3p","[Ces peintures] {étonn|ent} les visiteurs."],["imparfait:3s","[Sa force] {étonn|ait} tout le monde."],["pc","La nouvelle [a] {étonné} toute la classe."]],
+    "N:musique": [["p","J'aime [les] {musiques} de films."],["s","[Cette] {musique} est très douce."]],
+    "N:instrument": [["p","Il joue de [plusieurs] {instruments}."],["s","La guitare est [un] {instrument} à cordes."]],
+    "N:mélodie": [["p","Elle chante [des] {mélodies} anciennes."],["s","[Cette] {mélodie} est facile à jouer."]],
+    "N:violon": [["p","[Deux] {violons} jouent ensemble."],["s","Mon frère apprend [le] {violon}."]],
+    "N:arrivée": [["p","Le tableau affiche [les] {arrivées} des trains."],["s","Tout le monde attend [l']{arrivée} du printemps."]],
+    "N:oiseau": [["p","[Les] {oiseaux} chantent le matin."],["s","[Un] {oiseau} s'est posé sur la fenêtre."]],
+    "N:insecte": [["p","La fourmi et l'abeille sont [des] {insectes}."],["s","[Cet] {insecte} a six pattes."]],
+    "N:orage": [["p","Il y a eu [plusieurs] {orages} cet été."],["s","[Un] {orage} éclate au-dessus de la ville."]],
+    "N:pluie": [["p","[Les] {pluies} d'automne remplissent la rivière."],["s","Nous rentrons à cause de [la] {pluie}."]],
+    "N:chien": [["p","Mes voisins ont [trois] {chiens}."],["s","[Le] {chien} du berger garde les moutons."]],
+    "A:classique": [["fs","Ma sœur écoute de la [musique] {classique}."],["mp","Il aime les [films] {classiques}."],["fp","Elle apprend des [danses] {classiques}."]],
+    "A:différent": [["fp","[Les saisons] sont très {différentes}."],["mp","[Ces deux frères] sont {différents}."],["fs","[Chaque mélodie] est {différente}."]],
+    "A:deuxième": [["fs","C'est la {deuxième} [fois] que je viens ici."],["ms","Le {deuxième} [chapitre] est plus long."],["mp","[Ils] sont arrivés {deuxièmes} à la course."]],
+    "A:fleuri": [["mp","Les [jardins] {fleuris} sentent bon."],["fs","[Sa robe] est {fleurie}."],["fp","[Les prairies] sont {fleuries} au printemps."]],
+    "A:petit": [["fp","Les {petites} [fleurs] poussent au soleil."],["mp","Les {petits} [oiseaux] chantent dans l'arbre."],["fs","[Ma sœur] est encore {petite}."]],
+    "A:affolé": [["mp","Les [insectes] {affolés} s'envolent."],["fs","[La poule] est {affolée} par le renard."],["fp","Les [biches] {affolées} courent dans la forêt."]],
+    "A:fort": [["fs","[Cette musique] est trop {forte}."],["mp","Des [vents] {forts} secouent les arbres."],["ms","Un [orage] très {fort} éclate."]],
+    "A:troisième": [["ms","Le {troisième} [concerto] parle de l'automne."],["fs","La {troisième} [partie] est la plus courte."],["mp","[Ils] sont arrivés {troisièmes} au concours."]],
+    "A:dernier": [["fs","C'est la {dernière} [page] du livre."],["mp","Les {derniers} [jours] de l'été sont chauds."],["fp","Les {dernières} [feuilles] tombent des arbres."]],
+    "A:fidèle": [["ms","Le chien est un [ami] {fidèle}."],["mp","[Mes amis] sont {fidèles}."],["fp","[Ces chiennes] sont très {fidèles}."]],
+    "A:long": [["fs","[La route] est très {longue}."],["mp","Elle a les [cheveux] très {longs}."],["fp","[Les nuits] d'hiver sont {longues}."]],
+    "V:composer": [["présent:3s","[Le musicien] {compos|e} une chanson."],["imparfait:3s","[Vivaldi] {compos|ait} de la musique pour violon."],["pc","Les élèves [ont] {composé} une chanson."]],
+    "V:jouer": [["présent:3p","[Les enfants] {jou|ent} dans la cour."],["futur:3s","Demain, [la trompette] {jou|era} le premier air."],["inf","Mon frère apprend [à] {jouer} du piano."]],
+    "V:décrire": [["présent:3s","[Le livre] {décri|t} la vie des chevaliers."],["imparfait:3p","[Les élèves] {décriv|aient} leur maison."],["pc","Le guide nous [a] {décrit} le château."]],
+    "V:se coucher": [["présent:3s","[Le soleil] se {couch|e} derrière la colline."],["imparfait:3p","[Les enfants] se {couch|aient} tôt."],["inf","Il est l'heure [de] se {coucher}."]],
+    "N:fête": [["p","Nous préparons [les] {fêtes} de fin d'année."],["s","[La] {fête} foraine arrive en ville."]],
+    "N:année": [["p","Il a vécu [vingt] {années} à Paris."],["s","[Chaque] {année}, nous partons à la mer."]],
+    "N:femme": [["p","[Deux] {femmes} discutent sur le banc."],["s","[Cette] {femme} est une grande artiste."]],
+    "N:modèle": [["p","Le peintre cherche [des] {modèles}."],["s","Ma sœur est [un] {modèle} pour moi."]],
+    "N:affiche": [["p","On colle [des] {affiches} sur les murs."],["s","[Cette] {affiche} annonce un concert."]],
+    "N:publicité": [["p","Il y a [trop de] {publicités} à la télévision."],["s","J'ai vu [une] {publicité} pour un jouet."]],
+    "N:époux": [["p","[Les deux] {époux} ont déménagé."],["s","[Son] {époux} est peintre."]],
+    "N:peintre": [["p","[Les] {peintres} aiment la lumière du matin."],["s","[Ce] {peintre} est belge."]],
+    "N:poète": [["p","Nous apprenons les textes [de grands] {poètes}."],["s","[Le] {poète} écrit un poème sur la mer."]],
+    "N:écrivain": [["p","[Plusieurs] {écrivains} sont venus à l'école."],["s","Plus tard, je serai [un] {écrivain} célèbre."]],
+    "N:musicien": [["p","[Les] {musiciens} accordent leurs instruments."],["s","[Ce] {musicien} joue du saxophone."]],
+    "N:rêve": [["p","J'ai fait [de beaux] {rêves}."],["s","Voyager est [mon] {rêve}."]],
+    "N:mot": [["p","Cette phrase a [six] {mots}."],["s","Je ne comprends pas [ce] {mot}."]],
+    "N:image": [["p","Ce livre a [de belles] {images}."],["s","[Cette] {image} montre un château."]],
+    "A:forain": [["fs","Nous allons à la [fête] {foraine}."],["mp","Les [marchands] {forains} arrivent en camion."],["ms","Un [manège] {forain} tourne sur la place."]],
+    "A:belge": [["ms","Magritte est un [peintre] {belge}."],["fp","J'adore les [frites] {belges}."],["mp","[Mes cousins] sont {belges}."]],
+    "A:étrange": [["fs","[Cette histoire] est {étrange}."],["mp","On entend des [bruits] {étranges}."],["fp","Le peintre dessine des [images] {étranges}."]],
+    "V:rencontrer": [["pc","Hier, j'[ai] {rencontré} mon ancien maître."],["présent:3p","[Les deux équipes] se {rencontr|ent} demain."],["imparfait:1s","[Je] {rencontr|ais} souvent mes amis au parc."]],
+    "V:rêver": [["présent:3s","[Le chat] {rêv|e} près du feu."],["imparfait:3p","[Les enfants] {rêv|aient} de voyages."],["inf","J'[aime] {rêver} en regardant les nuages."]],
+    "V:devenir": [["présent:3p","[Les chenilles] {devienn|ent} des papillons."],["futur:1s","Plus tard, [je] {deviendr|ai} pilote."],["imparfait:3s","[Le ciel] {deven|ait} tout noir."]],
+    "V:déménager": [["pc","Mes voisins [ont] {déménagé} hier."],["futur:1p","L'an prochain, [nous] {déménag|erons}."],["imparfait:3p","Autrefois, [les familles] {déménage|aient} rarement."]],
+    "V:gagner": [["présent:3p","[Les joueurs] {gagn|ent} le match."],["pc","Mon équipe [a] {gagné} la coupe."],["inf","Il [veut] {gagner} la course."]],
+    "V:dessiner": [["présent:2p","[Vous] {dessin|ez} très bien."],["imparfait:3s","[Magritte] {dessin|ait} des affiches."],["inf","Ma sœur apprend [à] {dessiner} des chevaux."]],
+    "V:s'intéresser": [["présent:3p","[Mes amis] s'{intéress|ent} aux dinosaures."],["imparfait:3s","[Le peintre] s'{intéress|ait} aux mots."],["inf","Elle commence [à] s'{intéresser} à la musique."]],
+    "N:tête": [["p","L'hydre avait [plusieurs] {têtes}."],["s","Il porte un chapeau sur [la] {tête}."]],
+    "N:mère": [["p","[Les] {mères} attendent devant l'école."],["s","Persée aime beaucoup [sa] {mère}."]],
+    "N:créature": [["p","On croyait voir [des] {créatures} dans la forêt."],["s","Méduse est [une] {créature} effrayante."]],
+    "N:cheveu": [["p","Elle a [les] {cheveux} bouclés."],["s","Il y a [un] {cheveu} dans ma soupe."]],
+    "N:serpent": [["p","Méduse avait [des] {serpents} sur la tête."],["s","[Ce] {serpent} n'est pas dangereux."]],
+    "N:pierre": [["p","Le mur est fait [de grosses] {pierres}."],["s","Il lance [une] {pierre} dans l'eau."]],
+    "N:dieu": [["p","Les Grecs croyaient en [plusieurs] {dieux}."],["s","Zeus est [le] {dieu} du ciel."]],
+    "N:conseil": [["p","Mon grand-père me donne [de bons] {conseils}."],["s","Il a suivi [le] {conseil} de son ami."]],
+    "N:objet": [["p","Il range [ses] {objets} dans une boîte."],["s","Ce sac est [un] {objet} magique."]],
+    "N:sandale": [["p","En été, je porte [des] {sandales}."],["s","Il a perdu [une] {sandale} sur la plage."]],
+    "N:montagne": [["p","Les Alpes sont [de hautes] {montagnes}."],["s","Nous montons au sommet de [la] {montagne}."]],
+    "N:casque": [["p","Les cyclistes portent [des] {casques}."],["s","Mets [ton] {casque} avant de partir."]],
+    "N:bouclier": [["p","Les soldats levaient [leurs] {boucliers}."],["s","Persée tient [son] {bouclier} devant lui."]],
+    "N:reflet": [["p","On voit [les] {reflets} des arbres dans le lac."],["s","Le chat regarde [son] {reflet} dans le miroir."]],
+    "A:monstrueux": [["fs","Méduse est une [créature] {monstrueuse}."],["mp","Des [géants] {monstrueux} vivaient dans la montagne."],["fp","[Les vagues] étaient {monstrueuses}."]],
+    "A:vivant": [["mp","Les [serpents] {vivants} sifflent sur sa tête."],["fs","[La plante] est encore {vivante}."],["fp","[Ces légendes] sont toujours {vivantes}."]],
+    "A:magique": [["ms","Le sorcier a un [chapeau] {magique}."],["mp","Persée reçoit des [objets] {magiques}."],["fp","Les [potions] {magiques} sont dans l'armoire."]],
+    "A:ailé": [["fp","Il porte des [sandales] {ailées}."],["ms","Un [cheval] {ailé} vole dans le ciel."],["mp","Les [dragons] {ailés} crachent du feu."]],
+    "A:invisible": [["ms","[Le fantôme] est {invisible}."],["fp","[Les étoiles] sont {invisibles} en plein jour."],["mp","[Les microbes] sont {invisibles} à l'œil nu."]],
+    "A:pétrifié": [["fs","[La biche] reste {pétrifiée} de peur."],["mp","Les [soldats] {pétrifiés} sont devenus des statues."],["ms","[Le chevalier] est {pétrifié} par Méduse."]],
+    "A:terrible": [["fs","Une [tempête] {terrible} a frappé la côte."],["mp","[Les monstres] étaient {terribles}."],["fp","Ils ont vécu des [aventures] {terribles}."]],
+    "V:devoir": [["présent:3p","[Les élèves] {doiv|ent} finir leur travail."],["imparfait:3s","[Persée] {dev|ait} rapporter la tête de Méduse."],["futur:1p","Demain, [nous] {devr|ons} partir tôt."]],
+    "V:apporter": [["présent:3s","[Le facteur] {apport|e} une lettre."],["pc","Mes amis [ont] {apporté} un gâteau."],["inf","N'oublie pas [d']{apporter} ton livre."]],
+    "V:épouser": [["présent:3s","À la fin du conte, [le prince] {épous|e} la bergère."],["pc","Le roi [a] {épousé} une princesse."],["inf","Le roi [voulait] {épouser} la mère de Persée."]],
+    "V:regarder": [["présent:3p","[Les enfants] {regard|ent} un dessin animé."],["imparfait:3s","[Le chat] {regard|ait} les oiseaux."],["inf","Il ne [faut] pas {regarder} Méduse."]],
+    "V:donner": [["présent:3p","[Les dieux] {donn|ent} des objets à Persée."],["pc","Ma tante m'[a] {donné} un livre."],["futur:3s","Demain, [la maîtresse] {donn|era} les résultats."]],
+    "V:rejoindre": [["présent:3s","[Le ruisseau] {rejoin|t} la rivière."],["imparfait:3p","[Les enfants] {rejoign|aient} leurs amis au parc."],["inf","Je [vais] {rejoindre} mes amis."]],
+    "V:habiter": [["présent:3p","[Mes cousins] {habit|ent} à la campagne."],["imparfait:3s","[Méduse] {habit|ait} au bout du monde."],["pc","Nous [avons] {habité} à Lyon."]],
+    "V:se coiffer": [["présent:3s","[Ma sœur] se {coiff|e} devant le miroir."],["imparfait:3p","[Les dames] se {coiff|aient} avec soin."],["inf","Il prend le temps [de] se {coiffer}."]],
+    "V:pouvoir": [["présent:3p","[Les oiseaux] {peuv|ent} voler très haut."],["imparfait:3s","[Persée] {pouv|ait} voir son reflet."],["futur:2p","Demain, [vous] {pourr|ez} jouer dehors."]],
+    "V:risquer": [["présent:3s","[Le chevalier] {risqu|e} sa vie."],["imparfait:3p","[Les marins] {risqu|aient} leur vie."],["inf","Il ne [veut] pas {risquer} de tomber."]],
+    "V:bondir": [["présent:3s","[Le chat] {bondi|t} sur la souris."],["présent:3p","[Les kangourous] {bondiss|ent} dans la plaine."],["pc","Persée [a] {bondi} sur le monstre."]],
+    "N:tableau": [["p","Le musée expose [des] {tableaux} célèbres."],["s","[Ce] {tableau} représente Vénus."]],
+    "N:naissance": [["p","Le maire inscrit [les] {naissances} du village."],["s","Nous fêtons [la] {naissance} de mon petit frère."]],
+    "N:déesse": [["p","Les Grecs priaient [des] {déesses}."],["s","Vénus est [la] {déesse} de la beauté."]],
+    "N:coquillage": [["p","Je ramasse [des] {coquillages} sur la plage."],["s","Vénus est debout sur [un] {coquillage}."]],
+    "N:rivage": [["p","Les bateaux s'approchent [des] {rivages}."],["s","Les vagues arrivent sur [le] {rivage}."]],
+    "N:vent": [["p","[Les] {vents} soufflent fort en hiver."],["s","[Le] {vent} pousse les nuages."]],
+    "N:chevelure": [["p","Les sirènes ont [de longues] {chevelures}."],["s","Vénus se cache derrière [sa] {chevelure}."]],
+    "N:fleur": [["p","Le jardin est [plein de] {fleurs}."],["s","Elle porte [une] {fleur} dans les cheveux."]],
+    "N:œuvre": [["p","Le musée garde [des] {œuvres} très anciennes."],["s","[Cette] {œuvre} est très célèbre."]],
+    "A:inspiré": [["fs","[Cette chanson] est {inspirée} d'un conte."],["mp","Les [films] {inspirés} de livres sont souvent réussis."],["ms","[Ce tableau] est {inspiré} d'une légende."]],
+    "A:gigantesque": [["ms","Un [coquillage] {gigantesque} flotte sur la mer."],["fp","[Les vagues] sont {gigantesques}."],["mp","On a construit des [ponts] {gigantesques}."]],
+    "A:guidé": [["fs","[La barque] est {guidée} par le vent."],["mp","Les [touristes] {guidés} visitent le musée."],["ms","[Le bateau] est {guidé} par le phare."]],
+    "A:habillé": [["fs","[Ma sœur] est {habillée} en princesse."],["mp","[Les enfants] sont {habillés} chaudement."],["fp","Les [danseuses] {habillées} de blanc entrent en scène."]],
+    "A:grand": [["fp","[Les tours] du château sont très {grandes}."],["ms","C'est un {grand} [monument] de pierre."],["mp","On a construit de {grands} [remparts]."]],
+    "V:représenter": [["présent:3s","[Ce tableau] {représent|e} la mer."],["présent:3p","[Les dessins] {représent|ent} des animaux."],["inf","Il cherche [à] {représenter} la lumière."]],
+    "V:naviguer": [["présent:3p","[Les bateaux] {navigu|ent} sur la mer."],["imparfait:3s","[Le marin] {navigu|ait} la nuit."],["inf","Il apprend [à] {naviguer} sur un voilier."]],
+    "V:distinguer": [["présent:3s","[On] {distingu|e} une maison au loin."],["imparfait:3p","[Les marins] {distingu|aient} la côte."],["pc","J'[ai] {distingué} une ombre dans le noir."]],
+    "V:souffler": [["présent:3p","[Les musiciens] {souffl|ent} dans leurs trompettes."],["pc","Le loup [a] {soufflé} sur la maison."],["inf","Tu [dois] {souffler} les bougies."]],
+    "V:guetter": [["présent:3s","[Le chat] {guett|e} la souris."],["imparfait:3p","[Les gardes] {guett|aient} l'arrivée des ennemis."],["pc","Le renard [a] {guetté} les poules toute la nuit."]],
+    "V:recouvrir": [["présent:3s","[La neige] {recouvr|e} les toits."],["imparfait:3p","[Les feuilles] {recouvr|aient} le chemin."],["pc","La mousse [a] {recouvert} les pierres."]],
+    "N:château": [["p","La Loire est célèbre pour [ses] {châteaux}."],["s","[Ce] {château} domine la vallée."]],
+    "N:habitant": [["p","Ce village compte [mille] {habitants}."],["s","[Chaque] {habitant} a reçu une lettre."]],
+    "N:vue": [["p","Ce livre montre [des] {vues} de Paris."],["s","De la tour, on a [une] belle {vue}."]],
+    "N:région": [["p","La France compte [plusieurs] {régions}."],["s","[Cette] {région} est très montagneuse."]],
+    "N:rempart": [["p","La ville est entourée [de hauts] {remparts}."],["s","Les gardes marchent sur [le] {rempart}."]],
+    "N:ennemi": [["p","Les soldats repoussent [les] {ennemis}."],["s","Le loup est [l']{ennemi} des moutons."]],
+    "N:seigneur": [["p","[Les] {seigneurs} vivaient dans des châteaux."],["s","[Le] {seigneur} donne une grande fête."]],
+    "N:famille": [["p","[Plusieurs] {familles} habitent dans cet immeuble."],["s","Je pars en vacances avec [ma] {famille}."]],
+    "N:donjon": [["p","Ce château a [deux] {donjons}."],["s","Le seigneur dort dans [le] {donjon}."]],
+    "N:travail": [["p","Le maçon a fini [les] {travaux}."],["s","Papa part [au] {travail} à huit heures."]],
+    "N:villageois": [["p","Le seigneur protège [les] {villageois}."],["s","[Un] {villageois} apporte du pain."]],
+    "N:cas": [["p","Le docteur a vu [plusieurs] {cas} de grippe."],["s","Dans [ce] {cas}, il faut appeler les pompiers."]],
+    "N:danger": [["p","Les marins connaissent [les] {dangers} de la mer."],["s","Le chevalier n'a pas peur [du] {danger}."]],
+    "A:plongeant": [["fs","D'ici, on a une [vue] {plongeante} sur la mer."],["fp","Les [vues] {plongeantes} sur la vallée sont magnifiques."],["ms","Le gardien a un [regard] {plongeant} sur la cour."]],
+    "A:large": [["fs","[Cette route] est très {large}."],["mp","[Les remparts] sont très {larges}."],["fp","Le fleuve a des [rives] très {larges}."]],
+    "A:haut": [["fs","[La tour] est très {haute}."],["mp","Le château a de {hauts} [murs]."],["ms","[Ce donjon] est très {haut}."]],
+    "A:prestigieux": [["fs","C'est une [école] {prestigieuse}."],["mp","Les rois habitaient des [palais] {prestigieux}."],["fp","Il a gagné des [récompenses] {prestigieuses}."]],
+    "V:protéger": [["présent:3p","[Les remparts] {protèg|ent} la ville."],["imparfait:3s","[Le chevalier] {protége|ait} le village."],["inf","Le casque sert [à] {protéger} la tête."]],
+    "V:permettre": [["présent:3s","[Ce pont] {permet} de traverser la rivière."],["présent:3p","[Les fenêtres] {permett|ent} de voir loin."],["pc","Mes parents m'[ont] {permis} de sortir."]],
+    "V:surgir": [["présent:3s","[Un loup] {surgi|t} de la forêt."],["imparfait:3p","[Les ennemis] {surgiss|aient} de nulle part."],["pc","Un cerf [a] {surgi} devant la voiture."]],
+    "V:loger": [["présent:3p","[Les soldats] {log|ent} dans la tour."],["imparfait:3s","[Le seigneur] {loge|ait} dans le donjon."],["futur:1p","Cet été, [nous] {log|erons} chez nos cousins."]],
+    "V:se réfugier": [["présent:3p","[Les villageois] se {réfugi|ent} au château."],["imparfait:3s","[Le chat] se {réfugi|ait} sous le lit."],["inf","Nous [devons] nous {réfugier} dans la grotte."]],
+    "N:jour": [["p","La semaine compte [sept] {jours}."],["s","[Un] {jour}, je visiterai la Chine."]],
+    "N:atelier": [["p","L'école propose [plusieurs] {ateliers} de dessin."],["s","Le peintre travaille dans [son] {atelier}."]],
+    "N:sens": [["p","L'homme a [cinq] {sens}."],["s","Je ne comprends pas [le] {sens} de ce mot."]],
+    "N:couleur": [["p","L'arc-en-ciel a [sept] {couleurs}."],["s","Le rouge est [ma] {couleur} préférée."]],
+    "N:émotion": [["p","La musique nous donne [des] {émotions}."],["s","Il ne peut pas cacher [son] {émotion}."]],
+    "N:composition": [["p","Kandinsky a peint [de nombreuses] {compositions}."],["s","Ce peintre a fait [une] {composition} colorée."]],
+    "N:ligne": [["p","Trace [deux] {lignes} droites."],["s","Écris ton nom sur [la] première {ligne}."]],
+    "N:rectangle": [["p","Dessine [trois] {rectangles}."],["s","La porte a la forme [d'un] {rectangle}."]],
+    "N:croix": [["p","Le maître a fait [deux] {croix} dans la marge."],["s","Fais [une] {croix} dans la bonne case."]],
+    "N:cercle": [["p","Dessine [deux] {cercles} au tableau."],["s","Le soleil ressemble à [un] {cercle} jaune."]],
+    "N:cœur": [["p","Il dessine [des] {cœurs} sur sa carte."],["s","[Mon] {cœur} bat très vite."]],
+    "A:subjugué": [["mp","[Les spectateurs] sont {subjugués} par la chanteuse."],["fs","[Ma mère] est {subjuguée} par ce tableau."],["ms","[Le public] reste {subjugué}."]],
+    "A:intéressant": [["fs","[Cette histoire] est très {intéressante}."],["mp","[Ces livres] sont {intéressants}."],["ms","C'est un [film] {intéressant}."]],
+    "A:débarrassé": [["fs","[La table] est {débarrassée}."],["mp","[Les greniers] sont enfin {débarrassés}."],["fp","Les [chambres] {débarrassées} paraissent plus grandes."]],
+    "A:géométrique": [["fp","Il dessine des [formes] {géométriques}."],["fs","Le carré est une [figure] {géométrique}."],["mp","Ce tapis a des [motifs] {géométriques}."]],
+    "A:utilisé": [["fs","[Cette couleur] est très {utilisée} par le peintre."],["mp","Les [outils] {utilisés} sont rangés."],["fp","Les [couleurs] {utilisées} sont vives."]],
+    "A:organisé": [["fs","[La fête] est bien {organisée}."],["mp","Les [jeux] {organisés} par l'école sont amusants."],["ms","[Ce voyage] est très bien {organisé}."]],
+    "A:brisé": [["ms","[Le vase] est {brisé}."],["fp","Les [vitres] {brisées} sont dangereuses."],["mp","Il ramasse les [morceaux] {brisés}."]],
+    "A:chaud": [["fs","[La soupe] est trop {chaude}."],["mp","Mets des [vêtements] {chauds}."],["fp","Les [couleurs] {chaudes} sont le rouge et le jaune."]],
+    "A:froid": [["fs","[L'eau] est très {froide}."],["mp","Le bleu et le vert sont des [tons] {froids}."],["ms","Un [vent] {froid} souffle ce matin."]],
+    "A:jaune": [["ms","Il porte un [pull] {jaune}."],["fp","[Les feuilles] deviennent {jaunes}."],["mp","J'ai des [crayons] {jaunes}."]],
+    "A:rouge": [["fs","Une [croix] {rouge} est peinte au milieu."],["mp","[Les camions] de pompiers sont {rouges}."],["fp","Elle a les [joues] toutes {rouges}."]],
+    "A:bleu": [["fs","[La mer] est très {bleue}."],["mp","Il a les [yeux] {bleus}."],["fp","On voit des [fleurs] {bleues} dans le pré."]],
+    "V:chercher": [["présent:3p","[Les enfants] {cherch|ent} leur ballon."],["pc","J'[ai] {cherché} mes clés partout."],["inf","Il [faut] {chercher} la sortie."]],
+    "V:traduire": [["présent:3s","[Ma tante] {tradui|t} des livres anglais."],["imparfait:3p","[Les couleurs] {traduis|aient} ses émotions."],["pc","Le guide [a] {traduit} le texte."]],
+    "N:chant": [["p","On entend [les] {chants} des oiseaux."],["s","[Ce] {chant} est très ancien."]],
+    "N:esclave": [["p","[Les] {esclaves} travaillaient dans les champs."],["s","[Un] {esclave} a réussi à s'enfuir."]],
+    "N:force": [["p","Il a rassemblé [toutes ses] {forces}."],["s","Ce lutteur a [une] grande {force}."]],
+    "N:champ": [["p","Les esclaves chantaient dans [les] {champs} de coton."],["s","Les vaches mangent l'herbe [du] {champ}."]],
+    "N:guitare": [["p","Le magasin vend [des] {guitares}."],["s","Mon oncle joue de [la] {guitare}."]],
+    "N:trompette": [["p","[Trois] {trompettes} jouent ensemble."],["s","Il souffle dans [sa] {trompette}."]],
+    "N:piano": [["p","La salle de concert a [deux] {pianos}."],["s","Ma sœur joue [du] {piano}."]],
+    "N:batterie": [["p","Ce groupe a [deux] {batteries}."],["s","Il frappe sur [sa] {batterie}."]],
+    "N:rôle": [["p","Cet acteur a joué [beaucoup de] {rôles}."],["s","Il a [un] petit {rôle} dans la pièce."]],
+    "N:possibilité": [["p","Nous avons [plusieurs] {possibilités}."],["s","Il y a [une] {possibilité} de pluie demain."]],
+    "A:noir": [["fp","Les musiciens portent des [vestes] {noires}."],["ms","[Mon chat] est tout {noir}."],["mp","Il a les [cheveux] {noirs}."]],
+    "A:important": [["fs","[Cette musique] est très {importante} pour lui."],["ms","Le piano joue un [rôle] {important}."],["mp","[Ces livres] sont {importants}."]],
+    "V:inventer": [["pc","Ces artistes [ont] {inventé} une nouvelle musique."],["présent:3s","[Ma sœur] {invent|e} des histoires."],["imparfait:3p","[Les enfants] {invent|aient} des jeux."]],
+    "V:s'inspirer": [["présent:3p","[Les musiciens] s'{inspir|ent} des chants anciens."],["imparfait:3s","[Le peintre] s'{inspir|ait} de la nature."],["inf","Elle [aime] s'{inspirer} des contes."]],
+    "V:travailler": [["imparfait:3p","Autrefois, [les esclaves] {travaill|aient} du matin au soir."],["présent:3s","[Mon père] {travaill|e} à l'hôpital."],["inf","Je [dois] {travailler} pour réussir."]],
+    "V:écouter": [["présent:3s","[La mère] des enfants {écout|e} la radio."],["inf","Ce soir, nous [allons] {écouter} un concert de jazz."],["imparfait:3p","[Mes grands-parents] {écout|aient} des disques."]],
+    "V:entendre": [["présent:3p","[Les chiens] {entend|ent} très bien."],["pc","J'[ai] {entendu} un drôle de bruit."],["présent:3s","[On] {entend} la mer d'ici."]],
+    "V:improviser": [["présent:3p","Le soir, [les musiciens] {improvis|ent} ensemble."],["pc","La chanteuse [a] {improvisé} une chanson."],["inf","Le pianiste [aime] {improviser}."]]
+  };
   var CATS = [['N', 'Noms'], ['A', 'Adjectifs et participes passés'], ['V', 'Verbes'], ['I', 'Mots invariables']];
   var GROUPES = [
     { id: 'rouge', nom: 'Rouge', niv: ['rj'], aide: 'Tu apprends les mots du groupe rouge et jaune. Le jour J : dictée à trous.' },
@@ -1259,9 +1600,9 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 3600);
   }
-  function stars() {
+  function stars(el) {
     if (calm()) return;
-    var r = $('#card').getBoundingClientRect();
+    var r = (el || $('#card')).getBoundingClientRect();
     var box = document.createElement('div');
     box.className = 'burst';
     box.setAttribute('aria-hidden', 'true');
@@ -1796,10 +2137,10 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
   };
 
   /* ---------- Écrans ---------- */
-  var views = ['home', 'play', 'done', 'treasure', 'parent', 'edit', 'import', 'reglages', 'dictee', 'blanche', 'relire', 'corrige'];
+  var views = ['home', 'play', 'done', 'treasure', 'parent', 'edit', 'import', 'reglages', 'dictee', 'blanche', 'relire', 'corrige', 'phrases', 'pFin'];
   function show(name) {
     views.forEach(function (v) { $('#' + v).hidden = v !== name; });
-    document.body.classList.toggle('playing', name === 'play' || name === 'blanche');
+    document.body.classList.toggle('playing', name === 'play' || name === 'blanche' || name === 'phrases');
     window.scrollTo(0, 0);
   }
 
@@ -1947,7 +2288,9 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     }
     $('#dPlus').hidden = !l;
     $('#dGo').disabled = !l || !l.words.length;
-    renderBlancheBtn(n, l);
+    // n a été réutilisé plus haut pour compter les mots : on repart du numéro de la dictée.
+    renderBlancheBtn(curDictee, l);
+    renderPhrasesBtn(curDictee, l);
     show('dictee');
   }
   $('#dGroupes').addEventListener('click', function (e) {
@@ -2219,6 +2562,296 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     else if (e.key === 'Enter') { e.preventDefault(); blancheNext(); }
     else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); blancheKey(avecMaj(e.key === '’' ? "'" : e.key)); }
   });
+
+  /* ---------- Mots en phrases : les mots de la liste, accordés dans une phrase ---------- */
+  // La voix lit une phrase, la phrase s'affiche avec un trou, le mot de la liste est montré (« grand »)
+  // et l'enfant écrit seulement la bonne forme (« grandes »). Erreur : on souligne qui commande l'accord,
+  // on explique, il réécrit, et le mot revient à la fin de la séance avec une autre phrase.
+  // Ne compte pas dans le trésor (le trésor dit si le mot est bien écrit ; ici on entraîne l'accord).
+  var MKEY = 'marc.mots.accords';
+  var acc = store.get(MKEY, null);
+  if (!acc || typeof acc !== 'object') acc = {};
+  acc.w = acc.w || {}; acc.h = acc.h || {};
+  function saveAcc() { store.set(MKEY, acc); }
+  var S2 = null;
+  var NB_PHRASES = 10;
+  var GENRE = { ms: 'masculin singulier', fs: 'féminin singulier', mp: 'masculin pluriel', fp: 'féminin pluriel' };
+  var PERS = { '1s': 'je', '2s': 'tu', '3s': 'singulier', '1p': 'nous', '2p': 'vous', '3p': 'pluriel' };
+  // Les mots de la dictée (groupe choisi) qui ont des phrases, sous la forme « N:siècle ».
+  function phrasesMots(n, l) {
+    if (!l || !groupe(l.groupe)) return [];
+    var have = {};
+    l.words.forEach(function (w) { have[keyOf(w.w)] = 1; });
+    return dicteeWords(dictee(n), l.groupe).filter(function (x) { return have[keyOf(x.w)] && PHRASES[x.cat + ':' + x.w]; })
+      .map(function (x) { return x.cat + ':' + x.w; });
+  }
+  function phraseParts(k, j) {
+    var s = PHRASES[k][j], rep = s[1].match(/\{([^}]*)\}/)[1];
+    return { k: k, j: j, code: s[0], t: s[1], rep: rep.replace('|', ''), fin: rep.indexOf('|') >= 0 ? rep.split('|')[1] : '',
+      liste: k.slice(2), base: k.slice(2).replace(/^(se |s')/, ''), d: s[1].match(/\[([^\]]*)\]/)[1], cat: k[0] };
+  }
+  // mode : « trou » (à écrire), « mot » (réponse en vert), « aide » (réponse + donneur souligné).
+  function phraseHTML(p, mode) {
+    return esc(p.t).replace(/\[([^\]]*)\]/, function (m, x) { return mode === 'aide' ? '<span class="donneur">' + x + '</span>' : x; })
+      .replace(/\{([^}]*)\}([.,!?]?)/, function (m, x, ponct) {
+        return '<span class="nw">' + (mode === 'trou' ? '<span class="trou" role="img" aria-label="mot à écrire"></span>' : '<span class="cible">' + x.replace('|', '') + '</span>') + ponct + '</span>';
+      });
+  }
+  function phraseDite(p) { return p.t.replace(/[\[\]]/g, '').replace(/\{([^}]*)\}/, function (m, x) { return x.replace('|', ''); }); }
+  function direPhrase() {
+    if (!canSpeak || !S2) return;
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(phraseDite(S2.p));
+      u.lang = 'fr-FR';
+      if (frVoice) u.voice = frVoice;
+      u.rate = 0.85;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  // grand → grand + es ; animal → animal devient animaux ; null si rien ne change.
+  function changement(base, rep) {
+    if (rep === base) return null;
+    if (rep.indexOf(base) === 0) return '<span class="nw">' + esc(base) + ' + <em>' + esc(rep.slice(base.length)) + '</em></span>';
+    return '<span class="nw">' + esc(base) + ' devient</span> <em>' + esc(rep) + '</em>';
+  }
+  // L'explication : qui commande l'accord, et ce que ça change.
+  function pourquoi(p) {
+    var D = '<span class="d">' + esc(p.d) + '</span>', c = p.code, ch = changement(p.base, p.rep), R = '<em>' + esc(p.rep) + '</em>';
+    if (c === 's') return D + ' ➜ singulier ➜ pas de changement : ' + R;
+    if (c === 'p') return D + ' ➜ pluriel ➜ ' + (ch || R + ' ne change pas');
+    if (GENRE[c]) return D + ' ➜ ' + GENRE[c] + ' ➜ ' + (ch || 'pas de changement : ' + R);
+    if (c === 'pc') return 'Après ' + D + ' (avoir), le participe passé ➜ ' + (/er$/.test(p.base) && /é$/.test(p.rep) ? '<em>-é</em> (comme « vendu »)' : R);
+    if (c === 'inf') return 'Après ' + D + ', l\'infinitif ➜ ' + (/er$/.test(p.base) ? '<em>-er</em> (comme « vendre »)' : R);
+    var tp = c.split(':'), pers = PERS[tp[1]];
+    return 'Sujet : ' + D + (pers === keyOf(p.d) ? '' : ' ➜ ' + pers) + ', ' + tp[0] + ' ➜ ' + (p.fin ? '<em>-' + esc(p.fin) + '</em>' : R);
+  }
+  // Le début du mot qui ne dépend pas de l'accord : s'il est juste, l'erreur est dans l'accord.
+  function radical(p) {
+    if (p.cat === 'V') return p.fin ? p.rep.slice(0, p.rep.length - p.fin.length) : '';
+    var i = 0;
+    while (i < p.base.length && p.base[i] === p.rep[i]) i++;
+    return p.rep.slice(0, i);
+  }
+  // Ce que l'enfant a écrit : le début juste reste normal, la suite fausse est barrée ; une fin oubliée = case vide.
+  function essaiHTML(typed, rep) {
+    var i = 0;
+    while (i < typed.length && i < rep.length && typed[i] === rep[i]) i++;
+    return '<span class="diff">' + esc(typed.slice(0, i)) + (i < typed.length ? '<span class="faux">' + esc(typed.slice(i)) + '</span>' : '<span class="manque"></span>') + '</span>';
+  }
+  function messageErreur(p, typed) {
+    if (keyOf(typed) === keyOf(p.rep)) return 'Attention à la majuscule !';
+    if (keyOf(typed).indexOf(keyOf(radical(p))) === 0) return p.cat === 'V' ? 'Le verbe est bien écrit, mais pas sa terminaison.' : 'Le mot est bien écrit, mais il n\'est pas bien accordé.';
+    return 'Attention à l\'orthographe du mot.';
+  }
+  // Pas deux mots de la même sorte (nom, adjectif, verbe) à la suite si on peut l'éviter.
+  function melangeSortes(ks) {
+    var out = [], rest = ks.slice();
+    while (rest.length) {
+      var last = out.length ? out[out.length - 1][0] : '', i = 0;
+      while (i < rest.length - 1 && rest[i][0] === last) i++;
+      out.push(rest.splice(i, 1)[0]);
+    }
+    return out;
+  }
+  function renderPhrasesBtn(n, l) {
+    var ks = phrasesMots(n, l);
+    $('#dPhrases').disabled = !ks.length;
+    $('#dPhrasesSub').textContent = !l ? 'Les mots de la liste dans des phrases : j\'écris le mot bien accordé.' :
+      ks.length ? 'Les mots de ta liste dans des phrases : j\'écris le mot bien accordé.' : 'Pas de phrases pour les mots de cette liste.';
+    var h = (acc.h[n] || []).slice(-1)[0];
+    $('#dPhrasesLast').hidden = !h;
+    if (h) $('#dPhrasesLast').textContent = 'Dernière séance Mots en phrases : ' + h.ok + ' sur ' + h.total + ', ' + dayLabel(h.d) + '.';
+  }
+  // Les mots ratés la dernière fois d'abord, puis les jamais faits, puis les plus anciens.
+  function startPhrases(n) {
+    var l = dicteeList(n), ks = phrasesMots(n, l);
+    if (!ks.length) return;
+    var prio = function (k) { var a = acc.w[k]; return !a ? 1 : a.rate ? 0 : 2; };
+    var last = function (k) { return (acc.w[k] || {}).last || ''; };
+    ks = shuffle(ks.slice()).sort(function (a, b) { return prio(a) - prio(b) || (last(a) < last(b) ? -1 : last(a) > last(b) ? 1 : 0); }).slice(0, NB_PHRASES);
+    var q = melangeSortes(shuffle(ks)).map(function (k) { return { k: k, j: ((acc.w[k] || {}).i || 0) % PHRASES[k].length }; });
+    S2 = { n: n, q: q, total: q.length, done: 0, res: {}, firsts: [], requeued: {}, typed: '', phase: 'write', item: null, p: null };
+    nextPhrase();
+  }
+  function nextPhrase() {
+    if (!S2.q.length) { finPhrases(); return; }
+    S2.item = S2.q.shift();
+    S2.p = phraseParts(S2.item.k, S2.item.j);
+    S2.typed = '';
+    S2.phase = 'write';
+    show('phrases');
+    renderPhrase();
+    direPhrase();
+  }
+  function pMeter() {
+    var pct = Math.round(100 * S2.done / S2.total);
+    $('#pBar').style.width = pct + '%';
+    $('#pMeter').setAttribute('aria-valuenow', pct);
+    $('#pCount').textContent = Math.min(S2.done + 1, S2.total) + ' / ' + S2.total;
+  }
+  function pHead(label) {
+    return '<div class="ptete"><p class="etiquette">' + (label || (S2.item.again ? 'Encore une phrase avec ce mot' : 'Phrase ' + Math.min(S2.done + 1, S2.total) + ' sur ' + S2.total)) + '</p>' +
+      '<button class="rond say-btn" type="button" id="pSay" aria-label="Réécouter la phrase">' + ICON.say + '</button></div>';
+  }
+  // Après chaque affichage : si la carte déborde (petit écran, phrase longue), on resserre le texte.
+  function bindPSay() {
+    $('#pSay').addEventListener('click', direPhrase);
+    var card = $('#pCard');
+    card.classList.remove('dense', 'dense2');
+    if (card.scrollHeight > card.clientHeight + 1) card.classList.add('dense');
+    if (card.scrollHeight > card.clientHeight + 1) card.classList.add('dense2');
+  }
+  // Écrire (phase « write ») ou réécrire après une erreur (phase « copy »).
+  function renderPhrase() {
+    var p = S2.p, copy = S2.phase === 'copy', card = $('#pCard');
+    pMeter();
+    card.className = 'card' + (copy ? ' a-retenter' : '');
+    card.innerHTML = pHead(copy ? 'Réécris le mot' : '') + '<p class="phrase">' + phraseHTML(p, copy ? 'aide' : 'trou') + '</p>' +
+      (copy ? '<p class="pourquoi">' + pourquoi(p) + '</p>' : '<p class="liste">Mot de la liste : <b>' + esc(p.liste) + '</b></p>');
+    $('#pBottom').innerHTML = '<div class="typed" id="pTyped" aria-live="polite" aria-label="Ce que tu as écrit"></div>' + keyboardHTML(p.rep) +
+      '<div class="actions"><button class="btn btn-action" type="button" id="pCheck">' + ICON.check + 'Vérifier</button></div>';
+    renderPTyped();
+    bindPSay();
+    $('#kb').addEventListener('mousedown', function (e) { e.preventDefault(); });
+    $('#kb').addEventListener('click', function (e) { var k = e.target.closest('[data-k]'); if (k) clavier(k, pKey); });
+    $('#pCheck').addEventListener('click', pCheck);
+  }
+  function renderPTyped() {
+    var el = $('#pTyped'), t = S2.typed;
+    if (!el) return;
+    el.innerHTML = '<span>' + esc(t).replace(/ /g, '&nbsp;') + '</span><span class="caret"></span>';
+    el.style.fontSize = t.length > 9 ? fitSize(t + '  ', 2) : '';
+  }
+  function pKey(k) {
+    if (!S2 || (S2.phase !== 'write' && S2.phase !== 'copy')) return;
+    if (k === 'del') S2.typed = S2.typed.slice(0, -1);
+    else if (S2.typed.length < 40) S2.typed += k;
+    sound('key');
+    renderPTyped();
+  }
+  function noteAccord(p, ok, typed) {
+    S2.res[p.k] = ok;
+    S2.firsts.push({ p: p, ok: ok, typed: typed });
+    var a = acc.w[p.k] = acc.w[p.k] || { ok: 0, ko: 0 };
+    if (ok) a.ok++; else a.ko++;
+    a.rate = !ok;
+    a.last = today();
+    a.i = (p.j + 1) % PHRASES[p.k].length;
+    saveAcc();
+  }
+  function pCheck() {
+    if (!S2 || (S2.phase !== 'write' && S2.phase !== 'copy')) return;
+    var typed = norm(S2.typed), p = S2.p;
+    if (!typed) { if (prefs.anim) replay($('#pTyped'), 'anim-non'); return; }
+    var ok = same(typed, p.rep);
+    if (S2.phase === 'write' && !S2.item.again && !(p.k in S2.res)) noteAccord(p, ok, typed);
+    if (ok) pBravo();
+    else if (S2.phase === 'copy') {
+      sound('ko');
+      if (prefs.anim) replay($('#pCard'), 'anim-non');
+      if (!$('#pAide')) $('#pTyped').insertAdjacentHTML('beforebegin', '<p class="feedback fix" id="pAide">Regarde bien : ' + esc(p.rep) + '</p>');
+    } else pErreur(typed);
+  }
+  function pBravo() {
+    var p = S2.p, copy = S2.phase === 'copy';
+    S2.phase = 'ok';
+    if (canSpeak) speechSynthesis.cancel();
+    $('#pCard').className = 'card reussie';
+    $('#pCard').innerHTML = pHead(copy ? 'Bien réécrit' : 'Tout juste') + '<p class="phrase">' + phraseHTML(p, 'mot') + '</p>';
+    bindPSay();
+    var fin = !S2.q.length;
+    $('#pBottom').innerHTML = '<p class="feedback ok">' + (copy ? 'Bravo, tu l\'as réécrit !' : pick(['Bravo !', 'Parfait !', 'Tout juste !', 'Super !'])) + '</p>' +
+      '<button class="btn btn-action" type="button" id="pNext">' + (fin ? 'Voir mon bilan' : 'Phrase suivante') + '</button>';
+    $('#pNext').addEventListener('click', function () {
+      if (!S2.item.again) S2.done = Math.min(S2.total, S2.done + 1);
+      nextPhrase();
+    });
+    sound('ok');
+    stars($('#pCard'));
+    if (prefs.anim) replay($('#pCard'), 'anim-bravo');
+  }
+  function pErreur(typed) {
+    var p = S2.p, k = p.k;
+    S2.phase = 'fix';
+    // Le mot raté revient à la fin de la séance, avec une autre phrase (une seule fois).
+    if (!S2.item.again && !S2.requeued[k]) {
+      S2.requeued[k] = true;
+      S2.q.push({ k: k, j: (p.j + 1) % PHRASES[k].length, again: true });
+    }
+    $('#pCard').className = 'card a-retenter';
+    $('#pCard').innerHTML = pHead() + '<p class="phrase">' + phraseHTML(p, 'aide') + '</p>' +
+      '<p class="essai"><small>Tu as écrit :</small>' + essaiHTML(typed, p.rep) + '</p>' +
+      '<p class="pourquoi">' + pourquoi(p) + '</p>';
+    bindPSay();
+    $('#pBottom').innerHTML = '<p class="feedback fix">' + esc(messageErreur(p, typed)) + '</p>' +
+      '<button class="btn btn-action" type="button" id="pRetry">Je le réécris</button>';
+    $('#pRetry').addEventListener('click', function () { S2.phase = 'copy'; S2.typed = ''; renderPhrase(); });
+    sound('ko');
+    if (prefs.anim) replay($('#pCard'), 'anim-non');
+    if (prefs.sound && navigator.vibrate) navigator.vibrate(60);
+  }
+  function finPhrases() {
+    var n = S2.n, ok = S2.firsts.filter(function (x) { return x.ok; }), ko = S2.firsts.filter(function (x) { return !x.ok; }), total = S2.firsts.length;
+    if (total) {
+      var h = acc.h[n] = acc.h[n] || [];
+      h.push({ d: today(), ok: ok.length, total: total });
+      if (h.length > 10) h.splice(0, h.length - 10);
+      saveAcc();
+    }
+    var c = nextCreature(), all = ok.length === total;
+    $('#pfArt').innerHTML = creatureSVG(c);
+    $('#pfTitle').textContent = all ? 'Zéro faute !' : ok.length + ' sur ' + total + ' du premier coup';
+    $('#pfSub').textContent = all ? c[0] + ' est épaté. Bravo !' :
+      (ok.length / total >= 0.7 ? 'Bien joué ! ' : 'Tu progresses ! ') + 'Les mots à revoir reviendront en premier la prochaine fois.';
+    $('#pfKoPanel').hidden = !ko.length;
+    $('#pfKo').innerHTML = ko.map(function (x) {
+      return '<li><p class="phrase">' + phraseHTML(x.p, 'aide') + '</p>' +
+        '<p class="essai"><small>Tu avais écrit :</small>' + essaiHTML(x.typed, x.p.rep) + '</p>' +
+        '<p class="pourquoi">' + pourquoi(x.p) + '</p></li>';
+    }).join('');
+    $('#pfOkPanel').hidden = !ok.length;
+    $('#pfOk').innerHTML = ok.map(function (x) { return '<li class="good">' + esc(x.p.rep) + '</li>'; }).join('');
+    show('pFin');
+    sound('win');
+    if (all) confetti();
+  }
+  function quitPhrases() {
+    if (canSpeak) speechSynthesis.cancel();
+    var n = S2 ? S2.n : curDictee;
+    S2 = null;
+    renderDictee(n);
+  }
+  $('#dPhrases').addEventListener('click', function () { startPhrases(curDictee); });
+  $('#pQuit').addEventListener('click', quitPhrases);
+  $('#pfBack').addEventListener('click', quitPhrases);
+  $('#pfMore').addEventListener('click', function () { if (S2) startPhrases(S2.n); });
+  // Clavier physique pendant « Mots en phrases ».
+  document.addEventListener('keydown', function (e) {
+    if ($('#phrases').hidden || !S2 || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (S2.phase === 'write' || S2.phase === 'copy') {
+      if (e.key === 'Backspace') { e.preventDefault(); pKey('del'); }
+      else if (e.key === 'Enter') { e.preventDefault(); pCheck(); }
+      else if (e.key.length === 1 && (LETTER.test(e.key) || e.key === "'" || e.key === '’' || e.key === '-' || e.key === ' ' || onKb(e.key.toLowerCase()))) { e.preventDefault(); pKey(avecMaj(e.key === '’' ? "'" : e.key)); }
+    } else if (e.key === 'Enter') {
+      var b = $('#pNext') || $('#pRetry');
+      if (b && document.activeElement !== b) { e.preventDefault(); b.click(); }
+    }
+  });
+  // Pour les tests : la réponse attendue de la phrase en cours.
+  window.__phrases = {
+    etat: function () { return S2 && S2.p ? { k: S2.p.k, rep: S2.p.rep, phase: S2.phase, reste: S2.q.length } : null; },
+    // Montre une phrase donnée (k, j) à l'écran « write », « fix » ou « copy », pour vérifier qu'aucune ne déborde.
+    montre: function (k, j, phase) {
+      S2 = { n: curDictee || 1, q: [], total: 10, done: 0, res: {}, firsts: [], requeued: { }, typed: '', phase: 'write', item: { k: k, j: j }, p: phraseParts(k, j) };
+      S2.requeued[k] = true;
+      show('phrases');
+      if (phase === 'fix') { S2.res[k] = false; pErreur(S2.p.base === S2.p.rep ? S2.p.rep + 'x' : S2.p.base); }
+      else { S2.phase = phase; renderPhrase(); }
+      var c = $('#pCard');
+      return { coupe: c.scrollHeight - c.clientHeight, page: document.documentElement.scrollHeight - window.innerHeight };
+    }
+  };
 
   /* ---------- Trésor ---------- */
   function renderTreasure() {
@@ -2714,6 +3347,7 @@ label.field { display: flex; flex-direction: column; gap: 6px; font-weight: 800;
     btn.textContent = 'Tout effacer sur cet appareil';
     lists = []; prog = {}; log = {}; dict = { faites: {} };
     [KEYS.lists, KEYS.prog, KEYS.log, KEYS.dict].forEach(store.del);
+    acc = { w: {}, h: {} }; store.del(MKEY);
     renderHome();
   });
 
