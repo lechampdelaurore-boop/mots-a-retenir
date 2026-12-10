@@ -42,7 +42,7 @@ const LIST = [{ id: 'test', name: 'Liste d\'essai', test: '', created: 1, words:
     }, LIST);
     await page.goto(URL + '?nocache=' + Date.now());
     const over = () => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
-    const typeWord = async t => { for (const ch of t) await page.click(`#kb [data-k="${ch}"]`); };
+    const typeWord = async t => { for (const ch of t) { if (ch !== ch.toLowerCase()) await page.click('#kb [data-k="maj"]'); await page.click(`#kb [data-k="${ch.toLowerCase()}"]`); } };
     const res = {};
     await page.click('#startBtn');
     await page.waitForSelector('#seenBtn');
@@ -125,7 +125,7 @@ const LIST = [{ id: 'test', name: 'Liste d\'essai', test: '', created: 1, words:
     res.blanche = 0;
     for (let i = 0; i < mots.length; i++) {
       const t = i === 0 ? mots[i] + 'x' : mots[i]; // une faute exprès
-      for (const ch of t.toLowerCase()) await p3.click(`#kb [data-k="${ch}"]`);
+      for (const ch of t) { if (ch !== ch.toLowerCase()) await p3.click('#kb [data-k="maj"]'); await p3.click(`#kb [data-k="${ch.toLowerCase()}"]`); }
       res.blanche = Math.max(res.blanche, await p3.evaluate(() => document.documentElement.scrollHeight - window.innerHeight));
       if (i === 0) await p3.screenshot({ path: `captures/${w}x${h}-9-dictee-blanche.png` });
       await p3.click('#bNext');
