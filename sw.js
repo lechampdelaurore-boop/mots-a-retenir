@@ -1,6 +1,6 @@
 // Garde l'appli disponible hors ligne.
 // Changer CACHE à chaque mise à jour des fichiers listés ci-dessous.
-var CACHE = 'mots-a-retenir-v17';
+var CACHE = 'mots-a-retenir-v18';
 var FILES = [
   './',
   './index.html',
