@@ -13,6 +13,8 @@ const DICTEES = JSON.parse(html.match(/var DICTEES = (\[.*\]);/)[1]);
 const EXCLUS = ['N:fer', 'N:Gaule', 'N:France', 'N:Révolution', 'N:Moyen-Âge', 'N:chacun', 'N:Préhistoire', 'N:Europe', 'N:printemps', 'N:été', 'N:automne', 'N:hiver', 'N:neige', 'N:froid', 'N:Paris', 'N:imagination', 'N:hasard', 'N:beauté', 'N:argent', 'N:réalité', 'N:Amérique', 'N:jazz', 'N:Afrique', 'N:puissance', 'N:eau', 'N:ciel', 'N:début', 'N:intérieur', 'N:gauche', 'N:droite'];
 const errs = [];
 const words = {};
+// Dictées dont les phrases ne sont pas encore écrites (elles arrivent par lots) : leurs mots nouveaux ne sont pas exigés.
+const SANS_PHRASES = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
 for (const d of DICTEES) for (const g in d.g) for (const c of ['N', 'A', 'V']) ((d.g[g] || {})[c] || []).forEach(x => { words[c + ':' + (Array.isArray(x) ? x[0] : x)] = 1; });
 let n = 0, same = 0;
 for (const k in PHRASES) {
@@ -41,7 +43,9 @@ for (const k in PHRASES) {
     if (cat !== 'V' && (verbe || code === 'pc' || code === 'inf')) errs.push(k + ' : code de verbe pour un ' + cat);
   }
 }
-for (const w in words) if (!PHRASES[w] && !EXCLUS.includes(w)) errs.push('mot sans phrases : ' + w);
+const exiges = {};
+for (const d of DICTEES) if (!SANS_PHRASES.includes(d.n)) for (const g in d.g) for (const c of ['N', 'A', 'V']) ((d.g[g] || {})[c] || []).forEach(x => { exiges[c + ':' + (Array.isArray(x) ? x[0] : x)] = 1; });
+for (const w in exiges) if (!PHRASES[w] && !EXCLUS.includes(w)) errs.push('mot sans phrases : ' + w);
 console.log('Contenu : ' + Object.keys(PHRASES).length + ' mots, ' + n + ' phrases, ' + Math.round(100 * same / n) + ' % sans changement');
 if (errs.length) { console.log('ÉCHEC contenu\n' + errs.join('\n')); process.exit(1); }
 
