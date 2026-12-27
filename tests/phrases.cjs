@@ -10,11 +10,11 @@ const fs = require('fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const PHRASES = JSON.parse(html.match(/var PHRASES = (\{[\s\S]*?\n  \});/)[1]);
 const DICTEES = JSON.parse(html.match(/var DICTEES = (\[.*\]);/)[1]);
-const EXCLUS = ['N:fer', 'N:Gaule', 'N:France', 'N:Révolution', 'N:Moyen-Âge', 'N:chacun', 'N:Préhistoire', 'N:Europe', 'N:printemps', 'N:été', 'N:automne', 'N:hiver', 'N:neige', 'N:froid', 'N:Paris', 'N:imagination', 'N:hasard', 'N:beauté', 'N:argent', 'N:réalité', 'N:Amérique', 'N:jazz', 'N:Afrique', 'N:puissance', 'N:eau', 'N:ciel', 'N:début', 'N:intérieur', 'N:gauche', 'N:droite', 'N:Temps modernes', 'N:Renaissance', 'N:paix', 'N:Antiquité', 'N:août', 'N:gens', 'N:Roi-Soleil', 'N:justice', 'N:Seconde Guerre mondiale', 'N:Japon', 'N:Impression'];
+const EXCLUS = ['N:fer', 'N:Gaule', 'N:France', 'N:Révolution', 'N:Moyen-Âge', 'N:chacun', 'N:Préhistoire', 'N:Europe', 'N:printemps', 'N:été', 'N:automne', 'N:hiver', 'N:neige', 'N:froid', 'N:Paris', 'N:imagination', 'N:hasard', 'N:beauté', 'N:argent', 'N:réalité', 'N:Amérique', 'N:jazz', 'N:Afrique', 'N:puissance', 'N:eau', 'N:ciel', 'N:début', 'N:intérieur', 'N:gauche', 'N:droite', 'N:Temps modernes', 'N:Renaissance', 'N:paix', 'N:Antiquité', 'N:août', 'N:gens', 'N:Roi-Soleil', 'N:justice', 'N:Seconde Guerre mondiale', 'N:Japon', 'N:Impression', 'N:sommeil', 'N:écume'];
 const errs = [];
 const words = {};
 // Dictées dont les phrases ne sont pas encore écrites (elles arrivent par lots) : leurs mots nouveaux ne sont pas exigés.
-const SANS_PHRASES = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+const SANS_PHRASES = [22, 23, 24, 25, 26];
 for (const d of DICTEES) for (const g in d.g) for (const c of ['N', 'A', 'V']) ((d.g[g] || {})[c] || []).forEach(x => { words[c + ':' + (Array.isArray(x) ? x[0] : x)] = 1; });
 let n = 0, same = 0;
 for (const k in PHRASES) {
