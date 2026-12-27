@@ -29,7 +29,7 @@ Réglage dans ⚙ : **Jamais**, **Pour les mots difficiles** (par défaut : un m
 
 ## Les dictées de l'école
 
-Les 11 dictées de la fiche « Listes des mots à apprendre » sont déjà dans l'appli, sur l'accueil.
+Les 26 dictées de la fiche « Listes des mots à apprendre » sont déjà dans l'appli, sur l'accueil.
 
 - Toucher une dictée, puis **choisir son groupe** : rouge, jaune, vert ou violet. Le groupe se choisit pour chaque dictée et se change quand on veut (les groupes bougent d'une semaine à l'autre). Rouge et jaune apprennent les mots du 1er groupe, vert ceux des 2 premiers, violet les 3.
 - Les mots sont rangés comme sur la fiche : noms, adjectifs et participes passés, verbes, mots invariables. Une pastille de couleur dit de quel groupe vient chaque mot. Le déterminant ou les autres formes (« un animal / des animaux ») s'affichent en astuce.
@@ -61,7 +61,7 @@ Le jour de la dictée, les mots de la liste arrivent dans un texte, et il faut l
 - Seulement les noms, adjectifs, participes et verbes de la liste : les mots invariables, les noms propres et les noms qu'on n'emploie pas au pluriel (le fer, l'eau…) n'ont pas de phrases. Les mots ajoutés à la main non plus.
 - Ce mode ne compte pas dans le trésor de mots : le trésor dit si le mot est bien écrit, ici on entraîne l'accord.
 
-Les 637 phrases (2 par nom, 3 par adjectif ou verbe) sont dans `index.html`, dans `PHRASES`. Format : `["fp", "[Les tours] du château sont très {grandes}."]` : le mot à écrire entre accolades (une barre sépare la fin d'un verbe : `{brill|aient}`), le mot qui commande l'accord entre crochets, et un code (`s`, `p` pour un nom ; `ms`, `fs`, `mp`, `fp` pour un adjectif ; `présent:3p`, `imparfait:3s`… pour un verbe ; `pc` après avoir ; `inf` pour l'infinitif). Quand une nouvelle dictée arrive, il faut écrire les phrases de ses mots en même temps.
+Les phrases (2 par nom, 3 par adjectif ou verbe) sont dans `index.html`, dans `PHRASES`. Format : `["fp", "[Les tours] du château sont très {grandes}."]` : le mot à écrire entre accolades (une barre sépare la fin d'un verbe : `{brill|aient}`), le mot qui commande l'accord entre crochets, et un code (`s`, `p` pour un nom ; `ms`, `fs`, `mp`, `fp` pour un adjectif ; `présent:3p`, `imparfait:3s`… pour un verbe ; `pc` après avoir ; `inf` pour l'infinitif). Quand une nouvelle dictée arrive, il faut écrire les phrases de ses mots en même temps.
 
 ## Les listes de mots
 
@@ -87,5 +87,5 @@ Les listes et les progrès restent dans le navigateur de l'appareil : aucun comp
 - `index.html` : toute l'appli (HTML, CSS et JavaScript, sans bibliothèque). Le haut du style reprend la charte commune des applis ; les 30 personnages de récompense sont dans le script.
 - `sw.js` et `manifest.webmanifest` : mode hors ligne et installation. Après une modification des fichiers de l'appli, changer la valeur de `CACHE` dans `sw.js`.
 - `fonts/` : polices Fredoka et Nunito (licence SIL Open Font License, voir les fichiers `OFL-*.txt`).
-- `tests/phrases.cjs` : vérifie les phrases de « Mots en phrases » (un seul mot à écrire, un seul donneur, forme cohérente avec le code, tous les mots des dictées couverts), puis joue une séance à 7 tailles de téléphone et affiche les 637 phrases pour vérifier que rien n'est coupé. Lancé lui aussi après chaque mise en ligne.
+- `tests/phrases.cjs` : vérifie les phrases de « Mots en phrases » (un seul mot à écrire, un seul donneur, forme cohérente avec le code, tous les mots des dictées couverts, sauf ceux des dictées listées dans `SANS_PHRASES` dont les phrases ne sont pas encore écrites), puis joue une séance à 7 tailles de téléphone et affiche toutes les phrases pour vérifier que rien n'est coupé. Lancé lui aussi après chaque mise en ligne.
 - `tests/telephone.cjs` et `.github/workflows/test-telephone.yml` : après chaque mise en ligne, GitHub ouvre le site publié dans Chrome au format téléphone (7 tailles d'écran) et déroule un mot (voir, écrire, se tromper, recopier) en vérifiant qu'il n'y a ni ascenseur ni erreur dans la console. Résultat et captures dans l'onglet Actions. Lancement local : `npm install --no-save playwright && node tests/telephone.cjs`.
